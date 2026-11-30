@@ -1,12 +1,13 @@
 {
- "version": "v191",
- "titulo": "¡Nuevo laberinto 16: El Pantano de las Brujas!",
+ "version": "v192",
+ "titulo": "¡Nuevo laberinto 17: El Barco Fantasma!",
  "novedades": [
-  "🐸 Nuevo laberinto 16: El Pantano de las Brujas. La Bruja Ermitaña te convierte en rana: pasa bajo las raíces y trae el Ojo de Sapo antes de que acabe el hechizo.",
-  "🗺️ Nueva pantalla de laberintos: ahora es un mapa con camino, cada parada muestra su mundo y sus estrellas de dificultad, y tu personaje te marca dónde vas.",
-  "🧪 Junta los ingredientes (Ojo de Sapo, Mandrágora y Pluma del Cuervo Rey) y enfrenta a Baba Ciénaga en su torre.",
-  "🌀 ¡4 dimensiones seguidas! La Casa de la Bruja (puertas que cambian), el Cementerio Hundido (las ánimas avanzan si no las miras), el Reino de las Ranas (moscas doradas) y Dentro del Caldero (balsas sobre la poción hirviendo).",
-  "👹 Nuevos enemigos del pantano y 5 jefes: Baba Ciénaga, la Dama, el Sepulturero, el Rey Sapo y el Caldero."
+  "🏴‍☠️ Nuevo laberinto 17: El Barco Fantasma, en alta mar. Islotes unidos por bancos de arena y un galeón maldito anclado entre la niebla.",
+  "🌊 La marea sube y baja: los bancos de arena solo se cruzan con marea baja. Con marea alta… ¡los tiburones muerden!",
+  "💣 Lleva 3 barriles de pólvora al cañón del puerto. Cargando vas lenta y no puedes atacar; si te golpean, el barril explota.",
+  "🌀 ¡4 dimensiones seguidas! La Bodega Inundada (el agua sube), el Fondo del Mar (cuida tu aire), la Isla de los Tiburones (lanza cebo) y el Ojo de la Tormenta (viento y rayos).",
+  "👹 Nuevos enemigos del mar y 5 jefes: el Capitán Mortaja, el Contramaestre, la Reina Medusa, Colmillo y el Kraken.",
+  "🔧 Arreglo: en el Pantano de las Brujas, los jefes de las dimensiones 2, 3 y 4 ahora sí aparecen en su sala."
  ],
  "prueba": {
   "activa": true,

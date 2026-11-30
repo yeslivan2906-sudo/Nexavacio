@@ -1,5 +1,5 @@
 // ======================================================================
-// Nexavacio · sw.js  (service worker) · v191
+// Nexavacio · sw.js  (service worker) · v192
 // Permite INSTALAR el juego en el celular, abrir MÁS RÁPIDO y jugar SIN INTERNET.
 //   · index.html y los demás archivos sueltos: primero internet (siempre la versión nueva);
 //     sin internet, lo guardado.
@@ -7,7 +7,7 @@
 //     así que se guardan en el teléfono UNA vez y luego se abren al instante, sin volver a bajarlos.
 // Al subir una versión nueva: cambia VERSION aquí abajo.
 // ======================================================================
-const VERSION = 'v191';
+const VERSION = 'v192';
 const CACHE = 'nexavacio-' + VERSION;
 const RES = 'nexavacio-recursos';            // no se borra entre versiones: los archivos tienen huella
 
