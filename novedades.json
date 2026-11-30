@@ -1,0 +1,14 @@
+{
+ "version": "v190",
+ "titulo": "¡Nuevo laberinto 16: El Pantano de las Brujas!",
+ "novedades": [
+  "🐸 Nuevo laberinto 16: El Pantano de las Brujas. La Bruja Ermitaña te convierte en rana: pasa bajo las raíces y trae el Ojo de Sapo antes de que acabe el hechizo.",
+  "🧪 Junta los ingredientes (Ojo de Sapo, Mandrágora y Pluma del Cuervo Rey) y enfrenta a Baba Ciénaga en su torre.",
+  "🌀 ¡4 dimensiones seguidas! La Casa de la Bruja (puertas que cambian), el Cementerio Hundido (las ánimas avanzan si no las miras), el Reino de las Ranas (moscas doradas) y Dentro del Caldero (balsas sobre la poción hirviendo).",
+  "👹 Nuevos enemigos del pantano y 5 jefes: Baba Ciénaga, la Dama, el Sepulturero, el Rey Sapo y el Caldero."
+ ],
+ "prueba": {
+  "activa": true,
+  "hasta": "2 de diciembre"
+ }
+}
