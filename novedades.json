@@ -1,12 +1,12 @@
 {
- "version": "v193",
- "titulo": "¡Nuevo laberinto 18: La Biblioteca Encantada!",
+ "version": "v194",
+ "titulo": "¡Nuevo laberinto 19: El Circo Maldito!",
  "novedades": [
-  "📚 Nuevo laberinto 18: La Biblioteca Encantada. Pasillos entre estanterías infinitas y el Ala Prohibida de la Bibliotecaria Fantasma.",
-  "🤫 La Sala del Silencio: las tablas agrietadas crujen. Con 3 crujidos, ¡la Bibliotecaria te saca de la sala!",
-  "🔤 La adivinanza del Atril: junta los 5 Tomos de Letra y pisa las letras de la respuesta en orden.",
-  "🌀 ¡4 dimensiones seguidas! El Libro de Cuentos (la página cambia los muros), el Tintero (tus pisadas se vuelven muros), el Bestiario (encierra a las bestias) y el Índice Infinito (tu Sombra de Tinta te sigue).",
-  "👹 Nuevos enemigos y 5 jefes: la Bibliotecaria Fantasma, el Lobo del Cuento, la Gran Mancha, la Quimera y el Archivista Eterno."
+  "🎪 Nuevo laberinto 19: El Circo Maldito. Una feria embrujada con carpas a rayas y la Carpa Mayor del Maestro de Ceremonias.",
+  "🤸 La cuerda floja: cruza sobre el foso corrigiendo el equilibrio. Si te inclinas mucho… ¡a la red!",
+  "🥤 El Juego de los Vasos: sigue la pelota y gana 2 rondas para llevarte un boleto.",
+  "🌀 ¡4 dimensiones seguidas! El Tiro al Blanco (tú eres el blanco), la Rueda de la Fortuna (cambia las reglas), el Cañón Humano (dispárate entre islas) y el Gran Final sobre Hielo (todo resbala).",
+  "👹 Nuevos enemigos y 5 jefes: el Maestro de Ceremonias, el Gran Tirador, Madame Fortuna, el Hombre Bala y el Payaso Rey."
  ],
  "prueba": {
   "activa": true,
