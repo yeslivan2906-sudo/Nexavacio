@@ -1,13 +1,12 @@
 {
- "version": "v192",
- "titulo": "¡Nuevo laberinto 17: El Barco Fantasma!",
+ "version": "v193",
+ "titulo": "¡Nuevo laberinto 18: La Biblioteca Encantada!",
  "novedades": [
-  "🏴‍☠️ Nuevo laberinto 17: El Barco Fantasma, en alta mar. Islotes unidos por bancos de arena y un galeón maldito anclado entre la niebla.",
-  "🌊 La marea sube y baja: los bancos de arena solo se cruzan con marea baja. Con marea alta… ¡los tiburones muerden!",
-  "💣 Lleva 3 barriles de pólvora al cañón del puerto. Cargando vas lenta y no puedes atacar; si te golpean, el barril explota.",
-  "🌀 ¡4 dimensiones seguidas! La Bodega Inundada (el agua sube), el Fondo del Mar (cuida tu aire), la Isla de los Tiburones (lanza cebo) y el Ojo de la Tormenta (viento y rayos).",
-  "👹 Nuevos enemigos del mar y 5 jefes: el Capitán Mortaja, el Contramaestre, la Reina Medusa, Colmillo y el Kraken.",
-  "🔧 Arreglo: en el Pantano de las Brujas, los jefes de las dimensiones 2, 3 y 4 ahora sí aparecen en su sala."
+  "📚 Nuevo laberinto 18: La Biblioteca Encantada. Pasillos entre estanterías infinitas y el Ala Prohibida de la Bibliotecaria Fantasma.",
+  "🤫 La Sala del Silencio: las tablas agrietadas crujen. Con 3 crujidos, ¡la Bibliotecaria te saca de la sala!",
+  "🔤 La adivinanza del Atril: junta los 5 Tomos de Letra y pisa las letras de la respuesta en orden.",
+  "🌀 ¡4 dimensiones seguidas! El Libro de Cuentos (la página cambia los muros), el Tintero (tus pisadas se vuelven muros), el Bestiario (encierra a las bestias) y el Índice Infinito (tu Sombra de Tinta te sigue).",
+  "👹 Nuevos enemigos y 5 jefes: la Bibliotecaria Fantasma, el Lobo del Cuento, la Gran Mancha, la Quimera y el Archivista Eterno."
  ],
  "prueba": {
   "activa": true,
