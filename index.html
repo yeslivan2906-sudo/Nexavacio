@@ -11369,6 +11369,44 @@ function nxLabMap(scene, T, g, ic, sel, reach, done) {
     return missing;
 }
 </script>
+<script>
+// ======================================================================
+// Nexavacío · balance/fair_late_labyrinths.js  (v195)
+// EQUILIBRIO DE LOS LABERINTOS 11 A 19
+// Medido en el juego: la vida de los enemigos creció mucho más rápido que la fuerza de los personajes.
+//   enemigo normal (mediana)  L1: 3 · L10: 59 · L15: 118 · L19: 211   (el daño del personaje no sube igual)
+//   jefe más fuerte           L11: 590 · L15: 1238 · L19: 2593
+// Con eso la armadura y las habilidades (como el rugido de Fenrir) parecían no servir: aturdías 2,5 s
+// pero no alcanzabas a hacer daño de verdad. Ahora la vida sube poco a poco, siempre un poco más que
+// el laberinto anterior (cada laberinto sigue siendo más difícil), y la dificultad la ponen la velocidad,
+// la vista, las patrullas y los acertijos.
+//   objetivo enemigo normal: L11 58 · L12 60 · L13 64 · L14 68 · L15 72 · L16 76 · L17 80 · L18 84 · L19 88
+//   objetivo jefe final:     L11 540 · L12 560 · L13 580 · L14 600 · L15 630 · L16 660 · L17 690 · L18 720 · L19 750
+// Además: un enemigo ATURDIDO no te hace daño al tocarlo (antes te seguía golpeando aunque estuviera quieto).
+// ======================================================================
+const NX_BAL195 = { 11: [0.6, 0.92], 12: [1.05, 0.88], 13: [0.8, 0.77], 14: [0.62, 0.71], 15: [0.61, 0.51], 16: [0.5, 0.41], 17: [0.47, 0.37], 18: [0.42, 0.32], 19: [0.42, 0.29] };
+Object.keys(NX_BAL195).forEach(n => {
+    const D = NX_DIF_LATE[n], f = NX_BAL195[n];
+    if (D) { D.hp = +(D.hp * f[0]).toFixed(3); D.boss = +(D.boss * f[1]).toFixed(3); }
+});
+{
+    const _dp195 = damagePlayer;
+    damagePlayer = function (p, enemy) {
+        const now = this && this.time ? this.time.now : 0;
+        if (enemy && enemy.active && enemy.body && enemy.stunUntil && now < enemy.stunUntil) return;
+        return _dp195.apply(this, arguments);
+    };
+}
+{
+    // aturdido de verdad: mientras dure un aturdimiento largo (rugido, escarcha, etc.) el enemigo no se desliza
+    const _ue195 = updateEnemiesAI;
+    updateEnemiesAI = function (scene) {
+        const r = _ue195.apply(this, arguments), now = scene.time.now;
+        enemies.forEach(e => { if (e.active && e.body && e.body.enable !== false && (e.stunUntil || 0) - now > 300) e.body.setVelocity(0, 0); });
+        return r;
+    };
+}
+</script>
     <script>
 const config={type:Phaser.AUTO,width:NXV.W,height:NXV.H,backgroundColor:"#101820",pixelArt:!0,roundPixels:!0,scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH,width:NXV.W,height:NXV.H},input:{activePointers:4},fps:{target:60,limit:60},render:{pixelArt:!0,roundPixels:!0,antialias:!1,powerPreference:"high-performance"},physics:{default:"arcade",arcade:{debug:!1}},scene:(window.__noCharSelect?[{key:"Game",create,update},TitleScene]:[TitleScene,{key:"Game",create,update}]).concat(typeof IntroScene<"u"?[IntroScene]:[]).concat(typeof EndingScene<"u"?[EndingScene]:[]).concat(typeof BriefScene<"u"?[BriefScene]:[])};(function(){const C=Phaser.GameObjects.Container.prototype,oh=C.addHandler;C.addHandler=function(go){oh.call(this,go),this.scrollFactorX===0&&go&&go.setScrollFactor&&go.setScrollFactor(0)};const sf=C.setScrollFactor;C.setScrollFactor=function(x,y,upd){const r=sf.call(this,x,y,upd);return x===0&&this.list.forEach(o=>o.setScrollFactor&&o.setScrollFactor(0)),r}})(),window.game=new Phaser.Game(config),typeof nxvInstall=="function"&&nxvInstall(window.game),(function(){let t=0;const typing=()=>{const a=document.activeElement;return!!(a&&a.classList&&a.classList.contains("nx-in"))},fit=()=>{clearTimeout(t),t=setTimeout(()=>{typing()||(typeof nxvResize=="function"?nxvResize():window.game&&game.scale&&game.scale.refresh(),typeof accountPlace=="function"&&accountPlace())},120)};document.addEventListener("focusout",()=>setTimeout(()=>{typing()||fit()},250)),window.visualViewport&&window.visualViewport.addEventListener("resize",fit),window.addEventListener("orientationchange",()=>setTimeout(fit,300)),window.addEventListener("resize",fit)})();
 
