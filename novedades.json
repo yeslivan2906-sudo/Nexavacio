@@ -1,7 +1,10 @@
 {
- "version": "v198",
- "titulo": "El Circo Maldito, completo",
+ "version": "v199",
+ "titulo": "Compras y anuncios más seguros",
  "novedades": [
+  "🛒 Si una compra quedó pagada pero sin llegar (por ejemplo, se cortó el internet), ahora el juego la recupera y la acredita al volver a la tienda o al intentar comprarla otra vez.",
+  "🎬 En la app, sin cuenta, el botón de anuncios ya no dice \"Próximamente\": te pide iniciar sesión para guardar tu premio.",
+  "🔧 Correcciones pequeñas para evitar errores (destello al recibir daño y salida de los laberintos).",
   "🪞 Nueva prueba en el laberinto 19: la Casa de los Espejos. Cinco espejos deformantes te copian… menos uno. Descubre al reflejo impostor en 3 rondas. Ahora la Carpa Mayor pide 4 boletos.",
   "🎪 La cuerda floja ahora se explica sola: una flecha grande te dice hacia dónde tocar, el equilibrio se mueve más despacio y siempre puedes recuperarte si corriges a tiempo.",
   "🎡 Más feria en el circo: arco de entrada con bombillas, taquilla, guirnaldas de luces, puestos de palomitas y algodón, globos, peluches, reflectores, podios, trampolines y jaulas.",
