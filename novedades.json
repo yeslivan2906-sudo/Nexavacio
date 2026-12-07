@@ -1,7 +1,9 @@
 {
- "version": "v196",
- "titulo": "Combate más justo en los laberintos 11 a 19",
+ "version": "v197",
+ "titulo": "Pistas más claras para las misiones",
  "novedades": [
+  "💡 Nuevo botón de pistas (arriba, junto al mapa): cada toque te da una pista más concreta de tu misión: hacia dónde ir, qué dice el cartel que la explica y más ayuda.",
+  "🧭 Si llevas un rato sin avanzar, el botón 💡 brilla y la pista automática te habla de tu misión actual.",
   "⚖️ Combate más justo: en los laberintos 11 a 19 los enemigos y jefes tenían demasiada vida. Ahora sube poco a poco y tu armadura y habilidades se notan.",
   "🐺 El Rugido de Fenrir y otros aturdimientos ahora dejan al enemigo totalmente quieto, y mientras está aturdido no te hace daño al tocarlo.",
   "🛒 Las compras de monedas y diamantes ahora son solo con Google Play, dentro de la app de Android.",
