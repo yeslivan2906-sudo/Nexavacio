@@ -1,7 +1,9 @@
 {
- "version": "v200",
- "titulo": "Todo tu equipo cuenta",
+ "version": "v201",
+ "titulo": "Apóyanos y gana premios",
  "novedades": [
+  "💛 Nueva página APÓYANOS (en Configuración): mira videos de apoyo (5 al día, +5 🟡 cada uno) y envíanos tu idea para mejorar el juego: ¡recibes 5 💎 una vez por actualización!",
+  "📡 Nueva pantalla cuando no hay internet en la app: más clara y vuelve a conectarse sola.",
   "👕 Los trajes que compras ya no son solo apariencia: cada uno da un bono pequeño según su estilo (más velocidad, defensa, energía, críticos, detección o tesoros).",
   "⚔️ Las mejores armas de Darian, Kira, Bronn, Nyra, Astra, Elyon, Umbra, Ignis, Sylvi y Raptor ahora tienen un poder especial propio: Juramento real, Zarpazo lunar, Yunque del titán, Espina venenosa, Cometa, Estrella polar, Sombra viviente, Sol eterno, Raíces del Árbol Madre y Salto del rey.",
   "🔧 Arreglado el texto \"Detección ++40\" en la tienda.",

@@ -1,15 +1,59 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Nexavacío</title>
+<title>Nexavacío · Sin internet</title>
 <style>
-html,body{margin:0;height:100%;background:#05030c;color:#e8dcff;font-family:monospace;display:flex;align-items:center;justify-content:center;text-align:center}
-.c{padding:24px;max-width:520px}
-h1{font-size:22px;letter-spacing:2px;color:#c8a8ff;margin:0 0 12px}
-p{font-size:14px;line-height:1.5;color:#bfb4d8;margin:0 0 22px}
-button{font:bold 15px monospace;color:#fff;background:#6a3ad8;border:2px solid #e0c8ff;border-radius:12px;padding:12px 28px}
+html,body{margin:0;height:100%;background:#05030c;color:#e8dcff;font-family:ui-monospace,Menlo,Consolas,monospace;overflow:hidden}
+#cielo{position:fixed;inset:0}
+.c{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box}
+.portal{width:96px;height:96px;border-radius:50%;margin:0 auto 14px;position:relative;
+ background:radial-gradient(circle,#1a0f33 35%,#3a1a6a 60%,transparent 70%);box-shadow:0 0 30px #6a3ad8aa,inset 0 0 22px #b48aff66;animation:pulso 2.4s ease-in-out infinite}
+.portal:before{content:"";position:absolute;inset:14px;border-radius:50%;border:3px dashed #b48aff;animation:gira 6s linear infinite;opacity:.75}
+.portal:after{content:"✦";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px;color:#ffd36a;text-shadow:0 0 10px #ffb347}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes pulso{50%{box-shadow:0 0 44px #8a5aff,inset 0 0 30px #d0b0ff88}}
+h1{font-size:13px;letter-spacing:4px;color:#8a7ab8;margin:0 0 4px;font-weight:normal}
+h2{font-size:22px;letter-spacing:1px;color:#ffd36a;margin:0 0 10px;text-shadow:0 2px 0 #3a1a00}
+p{font-size:13px;line-height:1.55;color:#cfc4ea;margin:0 auto 14px;max-width:440px}
+ul{list-style:none;padding:0;margin:0 auto 16px;max-width:380px;text-align:left;font-size:12px;color:#b8acd8}
+li{margin:5px 0;padding-left:22px;position:relative}
+li:before{content:"›";position:absolute;left:6px;color:#b48aff;font-weight:bold}
+button{font:bold 15px ui-monospace,Menlo,Consolas,monospace;color:#fff;background:linear-gradient(#8a5aff,#5a2ac8);border:2px solid #e0c8ff;border-radius:14px;padding:12px 30px;box-shadow:0 4px 0 #2a1060}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #2a1060}
+#estado{margin-top:12px;font-size:11px;color:#8a7ab8;min-height:16px}
+.ok{color:#8ff0a0!important}
+@media (max-height:420px){.portal{width:64px;height:64px;margin-bottom:8px}.portal:after{font-size:20px}h2{font-size:18px;margin-bottom:6px}p{margin-bottom:8px;font-size:12px}ul{margin-bottom:10px}li{margin:2px 0}}
 </style></head>
-<body><div class="c">
-<h1>NEXAVACÍO</h1>
-<p>Para abrir el juego necesitas internet (tu partida se guarda en la nube).<br>Revisa tu conexión y vuelve a intentarlo.</p>
-<button onclick="location.href='https://yeslivan2906-sudo.github.io/Nexavacio/'">REINTENTAR</button>
-</div></body></html>
+<body><canvas id="cielo"></canvas>
+<div class="c">
+  <div class="portal"></div>
+  <h1>NEXAVACÍO</h1>
+  <h2>El Nexo perdió la señal</h2>
+  <p>Tu aventura y tu partida se guardan en la nube, así que necesitas internet para entrar. No te preocupes: <b style="color:#ffd36a">tu progreso está a salvo</b>.</p>
+  <ul>
+    <li>Activa el Wi-Fi o los datos móviles.</li>
+    <li>Si estás en modo avión, desactívalo.</li>
+    <li>Acércate al router si la señal está débil.</li>
+  </ul>
+  <button id="btn">⟳ REINTENTAR</button>
+  <div id="estado">Buscando conexión…</div>
+</div>
+<script>
+const URL_JUEGO='https://yeslivan2906-sudo.github.io/Nexavacio/';
+// estrellas
+const cv=document.getElementById('cielo'),cx=cv.getContext('2d');let S=[];
+function tam(){cv.width=innerWidth;cv.height=innerHeight;S=Array.from({length:Math.round(innerWidth*innerHeight/5000)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.4+.3,f:Math.random()*6}))}
+tam();addEventListener('resize',tam);
+(function pinta(t){cx.clearRect(0,0,cv.width,cv.height);S.forEach(s=>{cx.globalAlpha=.35+.65*Math.abs(Math.sin(t/900+s.f));cx.fillStyle=s.f>4?'#ffd36a':'#c8b8ff';cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()});requestAnimationFrame(pinta)})(0);
+// reintento: manual y automático cuando vuelve la conexión
+const est=document.getElementById('estado');let probando=false,n=0;
+async function probar(manual){
+  if(probando)return;probando=true;est.className='';est.textContent=manual?'Conectando…':'Buscando conexión'+'.'.repeat(1+(n++%3));
+  try{await fetch(URL_JUEGO+'novedades.json?x='+Date.now(),{mode:'no-cors',cache:'no-store'});est.className='ok';est.textContent='¡Conexión encontrada! Abriendo el juego…';setTimeout(()=>location.href=URL_JUEGO,400);}
+  catch(e){est.textContent=manual?'Todavía sin internet. Lo intentamos solos cada pocos segundos.':'Buscando conexión'+'.'.repeat(1+(n%3));}
+  probando=false;
+}
+document.getElementById('btn').onclick=()=>probar(true);
+addEventListener('online',()=>probar(true));
+setInterval(()=>probar(false),5000);
+</script>
+</body></html>
