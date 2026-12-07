@@ -1,7 +1,10 @@
 {
- "version": "v199",
- "titulo": "Compras y anuncios más seguros",
+ "version": "v200",
+ "titulo": "Todo tu equipo cuenta",
  "novedades": [
+  "👕 Los trajes que compras ya no son solo apariencia: cada uno da un bono pequeño según su estilo (más velocidad, defensa, energía, críticos, detección o tesoros).",
+  "⚔️ Las mejores armas de Darian, Kira, Bronn, Nyra, Astra, Elyon, Umbra, Ignis, Sylvi y Raptor ahora tienen un poder especial propio: Juramento real, Zarpazo lunar, Yunque del titán, Espina venenosa, Cometa, Estrella polar, Sombra viviente, Sol eterno, Raíces del Árbol Madre y Salto del rey.",
+  "🔧 Arreglado el texto \"Detección ++40\" en la tienda.",
   "🛒 Si una compra quedó pagada pero sin llegar (por ejemplo, se cortó el internet), ahora el juego la recupera y la acredita al volver a la tienda o al intentar comprarla otra vez.",
   "🎬 En la app, sin cuenta, el botón de anuncios ya no dice \"Próximamente\": te pide iniciar sesión para guardar tu premio.",
   "🔧 Correcciones pequeñas para evitar errores (destello al recibir daño y salida de los laberintos).",
