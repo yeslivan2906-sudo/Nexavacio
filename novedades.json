@@ -1,7 +1,11 @@
 {
- "version": "v197",
- "titulo": "Pistas más claras para las misiones",
+ "version": "v198",
+ "titulo": "El Circo Maldito, completo",
  "novedades": [
+  "🪞 Nueva prueba en el laberinto 19: la Casa de los Espejos. Cinco espejos deformantes te copian… menos uno. Descubre al reflejo impostor en 3 rondas. Ahora la Carpa Mayor pide 4 boletos.",
+  "🎪 La cuerda floja ahora se explica sola: una flecha grande te dice hacia dónde tocar, el equilibrio se mueve más despacio y siempre puedes recuperarte si corriges a tiempo.",
+  "🎡 Más feria en el circo: arco de entrada con bombillas, taquilla, guirnaldas de luces, puestos de palomitas y algodón, globos, peluches, reflectores, podios, trampolines y jaulas.",
+  "🔒 Ningún laberinto se puede terminar sin pasar por su Dimensión Espejo (arreglado el atajo del laberinto 2).",
   "💡 Nuevo botón de pistas (arriba, junto al mapa): cada toque te da una pista más concreta de tu misión: hacia dónde ir, qué dice el cartel que la explica y más ayuda.",
   "🧭 Si llevas un rato sin avanzar, el botón 💡 brilla y la pista automática te habla de tu misión actual.",
   "⚖️ Combate más justo: en los laberintos 11 a 19 los enemigos y jefes tenían demasiada vida. Ahora sube poco a poco y tu armadura y habilidades se notan.",
