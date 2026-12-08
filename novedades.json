@@ -1,13 +1,12 @@
 {
- "version": "v215",
- "titulo": "¡Los primeros 8 laberintos, más vivos!",
+ "version": "v216",
+ "titulo": "¡Las dimensiones cobran vida!",
  "novedades": [
+  "🌀 Las dimensiones de los laberintos 15 al 19 tienen ambiente propio: almas en Xibalbá, agua con peces en el Cenote, brasas en el Templo del Sol, neblina y fuegos fatuos en la Casa de la Bruja y el Cementerio, burbujas en el Caldero y el Fondo del Mar, lluvia y relámpagos en el Ojo de la Tormenta, hojas que vuelan en los libros, confeti y globos en la feria y nieve en el Gran Final sobre Hielo.",
   "🌊 Laberintos 1 al 8: ríos, lagos y canales con olas, espuma en la orilla y peces.",
   "🍂 Ambiente nuevo: mariposas y hojas en el bosque, lluvia de hojas en otoño, nieve cayendo, arena con viento en el templo, almas que suben en el inframundo, destellos de cristal, fuegos fatuos y burbujas en la ciudad hundida.",
   "⚔️ Golpes y muertes de enemigos con efectos de cada laberinto, y entrada de cine para los jefes.",
-  "🧍 Los enemigos y tu personaje ya no se meten uno encima del otro: se empujan y quedan uno al lado del otro. Los enemigos tampoco se amontonan entre ellos.",
-  "🌌 Nexavacío, el jefe del Laberinto 12, tiene diseño propio: un espectro con corona rota, un solo ojo y un agujero del vacío que gira en el pecho.",
-  "🎭 El Payaso Rey, el último jefe, tiene un diseño nuevo: más grande, con corona de bufón, sonrisa siniestra y bolas de fuego."
+  "🧍 Los enemigos y tu personaje ya no se meten uno encima del otro: se empujan y quedan uno al lado del otro. Los enemigos tampoco se amontonan entre ellos."
  ],
  "prueba": {
   "activa": false,
