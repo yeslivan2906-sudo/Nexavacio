@@ -12799,7 +12799,12 @@ const NX_RULES = [
 function nxTr1(s) {
     const nums = [];
     const m = s.replace(NX_NUM, x => { nums.push(x); return '{' + (nums.length - 1) + '}'; });
-    const r = NX_TRI[m]; if (!r) return null;
+    let r = NX_TRI[m];
+    if (!r && m === m.toUpperCase() && /\p{Lu}/u.test(m)) {
+        if (!nxTr1.U) { nxTr1.U = {}; for (const k in NX_TRI) { const u = k.toUpperCase(); if (!(u in NX_TRI) && !(u in nxTr1.U)) nxTr1.U[u] = NX_TRI[k].map(x => x.toUpperCase()); } }
+        r = nxTr1.U[m];
+    }
+    if (!r) return null;
     return r[NX_LI].replace(/\{(\d+)\}/g, (_, i) => nums[+i] !== undefined ? nums[+i] : '');
 }
 function nxTwoLines(s) {
