@@ -1,7 +1,8 @@
 {
- "version": "v202",
- "titulo": "Anuncios con mejores premios y letra más clara",
+ "version": "v203",
+ "titulo": "Anuncios con premio funcionando en la app",
  "novedades": [
+  "🎬 Arreglado: en la app los anuncios con premio salían como \"Próximamente\". Ya se pueden ver en la tienda (100 🟡 o 10 💎) y en Apóyanos.",
   "🎬 Anuncios de la tienda: en Monedas ganas 100 🟡 y en Diamantes ganas 10 💎 (3 anuncios al día).",
   "⌨️ Al escribir en el celular (correo, contraseña o tu idea) el campo aparece grande arriba para que veas lo que escribes, con 👁 para mostrar la contraseña.",
   "🔤 Letra más grande y clara en el celular.",
