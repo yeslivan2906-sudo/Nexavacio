@@ -1,14 +1,15 @@
 {
- "version": "v211",
- "titulo": "¡Cuatro laberintos más, renovados!",
+ "version": "v212",
+ "titulo": "¡Jefes nuevos y peleas más justas!",
  "novedades": [
+  "🎭 El Payaso Rey, el último jefe, tiene un diseño nuevo: más grande, con corona de bufón, sonrisa siniestra y bolas de fuego.",
+  "🥷 Ryuko, Shogun de Jade, ahora es un samurái con armadura de jade (antes tenía el dibujo de otro jefe).",
+  "⚙️ El Gran Autómata ahora es un robot de latón con reloj en el pecho, martillo y pinza (antes tenía el dibujo de otro jefe).",
+  "⚔️ Los jefes ya no caen en 2 o 3 golpes, y si te derrotan recuperan toda su vida.",
+  "❤️ La barra de vida del jefe se ve siempre que pelees con él, también dentro de las dimensiones.",
   "🌋 Laberinto 9: obsidiana con grietas de lava, brasas en el aire, humo y lava que burbujea y brilla.",
   "⚙️ Laberinto 14: adoquines de latón, engranajes que giran en el piso, vapor de las rejillas, humo en los techos y canales con olas.",
-  "🌿 Laberinto 15: piedra maya con glifos, río con corriente y peces, mariposas, hojas que caen y rayos de sol.",
-  "🐸 Laberinto 16: tablones con musgo, nenúfares, neblina, luciérnagas, burbujas y ranas que saltan al agua.",
-  "⚔️ En los 4: golpes y muertes de enemigos con efectos del tema y entrada de cine para los jefes.",
-  "🌊 Mar del Laberinto 17: agua turquesa en la orilla y profunda en mar abierto, olas que se mueven y espuma que golpea las islas.",
-  "🐬 Vida marina: cardúmenes de peces, medusas que brillan, delfines que saltan y un remolino en lo más hondo."
+  "🌿 Laberinto 15: piedra maya con glifos, río con corriente y peces, mariposas, hojas que caen y rayos de sol."
  ],
  "prueba": {
   "activa": false,
