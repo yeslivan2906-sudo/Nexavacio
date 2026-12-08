@@ -1,7 +1,11 @@
 {
- "version": "v201",
- "titulo": "Apóyanos y gana premios",
+ "version": "v202",
+ "titulo": "Anuncios con mejores premios y letra más clara",
  "novedades": [
+  "🎬 Anuncios de la tienda: en Monedas ganas 100 🟡 y en Diamantes ganas 10 💎 (3 anuncios al día).",
+  "⌨️ Al escribir en el celular (correo, contraseña o tu idea) el campo aparece grande arriba para que veas lo que escribes, con 👁 para mostrar la contraseña.",
+  "🔤 Letra más grande y clara en el celular.",
+  "🛒 Los paquetes que todavía no están en Google Play dicen \"Próximamente\" en vez de fallar al comprar.",
   "💛 Nueva página APÓYANOS (en Configuración): mira videos de apoyo (5 al día, +5 🟡 cada uno) y envíanos tu idea para mejorar el juego: ¡recibes 5 💎 una vez por actualización!",
   "📡 Nueva pantalla cuando no hay internet en la app: más clara y vuelve a conectarse sola.",
   "👕 Los trajes que compras ya no son solo apariencia: cada uno da un bono pequeño según su estilo (más velocidad, defensa, energía, críticos, detección o tesoros).",
@@ -26,7 +30,7 @@
   "👹 Nuevos enemigos y 5 jefes: el Maestro de Ceremonias, el Gran Tirador, Madame Fortuna, el Hombre Bala y el Payaso Rey."
  ],
  "prueba": {
-  "activa": true,
-  "hasta": "2 de diciembre"
+  "activa": false,
+  "hasta": ""
  }
 }
