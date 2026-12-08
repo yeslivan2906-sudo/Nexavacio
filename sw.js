@@ -7,7 +7,7 @@
 //     así que se guardan en el teléfono UNA vez y luego se abren al instante, sin volver a bajarlos.
 // Al subir una versión nueva: cambia VERSION aquí abajo.
 // ======================================================================
-const VERSION = 'v205';
+const VERSION = 'v206';
 const CACHE = 'nexavacio-' + VERSION;
 const RES = 'nexavacio-recursos';            // no se borra entre versiones: los archivos tienen huella
 

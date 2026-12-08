@@ -1,7 +1,8 @@
 {
- "version": "v205",
- "titulo": "¡Llegó la Navidad a Nexavacío!",
+ "version": "v206",
+ "titulo": "¡Nexavacío habla tu idioma!",
  "novedades": [
+  "🌐 Idiomas: menús, tienda y avisos en English, Português y Français. Cámbialo en CONFIGURACIÓN (botón 🌐). La historia y los carteles siguen en español.",
   "🎄 Pantalla de inicio navideña: ruinas nevadas, árbol de Navidad, luces y nieve que cae (todo diciembre).",
   "🎅 Regalo para todos: el TRAJE NAVIDEÑO (rojo) para cada uno de tus héroes. Llega al entrar a jugar y te lo pones en VESTUARIO. Da +15 % de tesoros y +1 de regeneración de energía.",
   "🎁 Si consigues un héroe nuevo en diciembre, también recibe su Traje Navideño.",
