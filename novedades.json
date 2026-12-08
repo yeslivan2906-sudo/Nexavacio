@@ -1,13 +1,14 @@
 {
- "version": "v210",
- "titulo": "¡El mar del Barco Fantasma cobra vida!",
+ "version": "v211",
+ "titulo": "¡Cuatro laberintos más, renovados!",
  "novedades": [
+  "🌋 Laberinto 9: obsidiana con grietas de lava, brasas en el aire, humo y lava que burbujea y brilla.",
+  "⚙️ Laberinto 14: adoquines de latón, engranajes que giran en el piso, vapor de las rejillas, humo en los techos y canales con olas.",
+  "🌿 Laberinto 15: piedra maya con glifos, río con corriente y peces, mariposas, hojas que caen y rayos de sol.",
+  "🐸 Laberinto 16: tablones con musgo, nenúfares, neblina, luciérnagas, burbujas y ranas que saltan al agua.",
+  "⚔️ En los 4: golpes y muertes de enemigos con efectos del tema y entrada de cine para los jefes.",
   "🌊 Mar del Laberinto 17: agua turquesa en la orilla y profunda en mar abierto, olas que se mueven y espuma que golpea las islas.",
-  "🐬 Vida marina: cardúmenes de peces, medusas que brillan, delfines que saltan y un remolino en lo más hondo.",
-  "🏴‍☠️ Barco Fantasma: cubierta de madera, olas, gaviotas, niebla que se mueve, faroles y fuegos fatuos.",
-  "📚 Biblioteca Encantada: parqué, mármol y alfombras, velas flotantes, polvo dorado, hojas que vuelan y rayos de luz.",
-  "🎪 Circo Maldito: aserrín, tablones de feria, terciopelo con estrellas, confeti, globos y reflectores.",
-  "⚔️ En los 3: enemigos con más movimiento, golpes y muertes con efectos, y entrada de cine para cada jefe."
+  "🐬 Vida marina: cardúmenes de peces, medusas que brillan, delfines que saltan y un remolino en lo más hondo."
  ],
  "prueba": {
   "activa": false,
