@@ -1,7 +1,11 @@
 {
- "version": "v208",
- "titulo": "¡Nexavacío habla tu idioma!",
+ "version": "v209",
+ "titulo": "¡El Barco, la Biblioteca y el Circo, más vivos!",
  "novedades": [
+  "🏴‍☠️ Barco Fantasma: cubierta de madera, olas, gaviotas, niebla que se mueve, faroles y fuegos fatuos.",
+  "📚 Biblioteca Encantada: parqué, mármol y alfombras, velas flotantes, polvo dorado, hojas que vuelan y rayos de luz.",
+  "🎪 Circo Maldito: aserrín, tablones de feria, terciopelo con estrellas, confeti, globos y reflectores.",
+  "⚔️ En los 3: enemigos con más movimiento, golpes y muertes con efectos, y entrada de cine para cada jefe.",
   "⚡ Laberintos 8 y 13 más fluidos: corregidos fallos que hacían el juego más lento mientras más tiempo jugabas.",
   "🌐 Idiomas: menús, tienda y avisos en English, Português y Français. Cámbialo en CONFIGURACIÓN (botón 🌐). La historia y los carteles siguen en español.",
   "🎄 Pantalla de inicio navideña: ruinas nevadas, árbol de Navidad, luces y nieve que cae (todo diciembre).",
