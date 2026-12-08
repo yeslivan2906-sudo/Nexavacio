@@ -12632,8 +12632,13 @@ function nxXmasHats(tex) {
         for (let y = top; y < Math.min(H, top + band); y++) runsAt(y).filter(near).forEach(([x0, w]) => { if (w > best) { best = w; bx0 = x0; } });
         if (best < 3) return;
         const headW = best + 2 * r, cx = bx0 + best / 2;
-        const hw = Math.max(12, Math.round(headW * 1.18)), hh = Math.round(hw * 18 / 20);
-        const hx = Math.round(X + cx - hw * 0.5), hy = Math.round(Y + top + headW * 0.32 - hh * 13 / 18);
+        let hw = Math.max(12, Math.round(headW * 1.18)), hh = Math.round(hw * 18 / 20);
+        let hx = Math.round(X + cx - hw * 0.5), hy = Math.round(Y + top + headW * 0.32 - hh * 13 / 18);
+        // si la cabeza está muy arriba en el cuadro, el gorro baja un poco y si no cabe se hace más pequeño (nunca se corta el pompón)
+        if (hy < Y) { // no cabe: gorro más pequeño con el borde en el mismo sitio (no tapa los ojos ni se corta el pompón)
+            const brim = hy + hh * 13 / 18; hh = Math.max(8, Math.floor((brim - Y) * 18 / 13)); const nw = Math.round(hh * 20 / 18);
+            hx += Math.round((hw - nw) / 2); hw = nw; hy = Math.round(brim - hh * 13 / 18);
+        }
         const hatSrc = nxHatCanvas(1, SW[fi % 4]);
         ctx.save(); ctx.beginPath(); ctx.rect(X, Y, W, H); ctx.clip();
         ctx.imageSmoothingEnabled = false; ctx.drawImage(hatSrc, hx, hy, hw, hh); ctx.restore();
