@@ -14032,17 +14032,34 @@ function nxNewYearGift(scene) {
 }
 
 // ---------- pantalla de inicio decorada ----------
+const NX_COPO_MAPS = {"L": ["...................", ".........W.........", "........WWW........", ".......b.W.b.......", "...b.b.WWWWW.b.b...", "..WWbWb.bWb.bWbWW..", "..WWWWb..W..bWWWW..", "..b.bWW..W..WWb.b..", "...bWbbWWWWWbbWb...", "........WcW........", "...bWbbWWWWWbbWb...", "..b.bWW..W..WWb.b..", "..WWWWb..W..bWWWW..", "..WWbWb.bWb.bWbWW..", "...b.b.WWWWW.b.b...", ".......b.W.b.......", "........WWW........", ".........W.........", "..................."], "M": [".............", "......W......", ".....WWW.....", ".bbW..W..Wbb.", "..WWb.W.bWW..", "..WWWWWWWWW..", ".....WcW.....", "..WWWWWWWWW..", "..WWb.W.bWW..", ".bbW..W..Wbb.", ".....WWW.....", "......W......", "............."], "S": ["..b..", "b.W.b", ".WcW.", "b.W.b", "..b.."]};
 function nxXmasDecorate(scene, bg) {
     bg.__xmas = true;
     const W = (typeof NXV !== 'undefined' ? NXV.W : 800), H = 500, objs = [];
-    // nieve
-    const flakes = [];
-    for (let i = 0; i < 70; i++) {
-        const s = Math.random() < 0.25 ? 3 : 2;
-        const f = scene.add.rectangle(Math.random() * W - (typeof NXV !== 'undefined' ? NXV.OX || 0 : 0), Math.random() * H, s, s, 0xffffff, 0.55 + Math.random() * 0.4).setDepth(1.5);
-        f.vy = 18 + Math.random() * 30; f.ph = Math.random() * 6.28; f.amp = 8 + Math.random() * 14;
+    // nieve: nieve fina al fondo y copos de pixel art (3 tamaños) que caen, se mecen y giran despacio
+    const flakes = [], OX = (typeof NXV !== 'undefined' ? NXV.OX || 0 : 0);
+    for (let i = 0; i < 55; i++) {
+        const s = Math.random() < 0.3 ? 2 : 1.5;
+        const f = scene.add.rectangle(Math.random() * W - OX, Math.random() * H, s, s, 0xffffff, 0.35 + Math.random() * 0.35).setDepth(1.5);
+        f.vy = 12 + Math.random() * 16; f.ph = Math.random() * 6.28; f.amp = 6 + Math.random() * 12;
         flakes.push(f); objs.push(f);
     }
+    try {
+        const pal = { W: '#ffffff', b: 'rgba(185,222,255,0.65)', c: '#96d2ff' };
+        ['L', 'M', 'S'].forEach(k => nxPixTex(scene, 'nx-copo-' + k, NX_COPO_MAPS[k], pal));
+        [['L', 4], ['M', 7], ['S', 9]].forEach(([k, n]) => {
+            for (let i = 0; i < n; i++) {
+                const big = k === 'L', med = k === 'M';
+                const f = scene.add.image(Math.random() * W - OX, Math.random() * H, 'nx-copo-' + k).setDepth(1.5)
+                    .setScale(big ? 1.5 + Math.random() * 0.5 : med ? 1.2 + Math.random() * 0.3 : 1 + Math.random() * 0.6)
+                    .setAlpha(big ? 0.8 : med ? 0.85 : 0.9).setRotation(Math.random() * 6.28);
+                f.vy = big ? 26 + Math.random() * 12 : med ? 20 + Math.random() * 10 : 14 + Math.random() * 10;
+                f.ph = Math.random() * 6.28; f.amp = big ? 16 : med ? 12 : 8;
+                f.vr = (Math.random() < 0.5 ? -1 : 1) * (0.25 + Math.random() * 0.5);
+                flakes.push(f); objs.push(f);
+            }
+        });
+    } catch (e) { console.warn(e); }
     // fondo navideño (ruinas nevadas) con el logo encima
     try {
         const sc = bg.displayWidth / bg.width, left = bg.x - bg.displayWidth * bg.originX, topY = bg.y - bg.displayHeight * bg.originY;
@@ -14059,7 +14076,7 @@ function nxXmasDecorate(scene, bg) {
         const d = Math.min(50, dt || 16) / 1000;
         const home = !scene.title || !scene.title.page || scene.title.page === 'home';
         logo.forEach(o => o.setVisible(home));
-        flakes.forEach(f => { f.y += f.vy * d; f.ph += d * 1.4; f.x += Math.cos(f.ph) * f.amp * d; if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; } });
+        flakes.forEach(f => { f.y += f.vy * d; f.ph += d * 1.4; f.x += Math.cos(f.ph) * f.amp * d; if (f.vr) f.rotation += f.vr * d; if (f.y > H + 20) { f.y = -20; f.x = Math.random() * W - OX; } });
     };
     scene.events.on('update', upd);
     scene.events.once('shutdown', () => { scene.events.off('update', upd); objs.forEach(o => o.destroy && o.destroy()); });
