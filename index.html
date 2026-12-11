@@ -7328,7 +7328,7 @@ const NX_C15 = {"b64": "recursos/58be277fbcc7.webp", "frames": {"jag_w0": [0, 0,
 // LABERINTO 15 · LA SELVA MAYA
 //  · Mapa propio: un río en zigzag parte la selva en dos; puentes de cuerda; la Gran Pirámide al norte.
 //  · Prueba: EL JUEGO DE PELOTA. Mete la pelota de caucho 3 veces en el aro de piedra antes de que
-//    los 3 defensores (guerreros águila) la metan 3 veces en el tuyo. Empujas la pelota al tocarla y
+//    el Defensor (guerrero águila) la meta 3 veces en el tuyo. Partido 1 contra 1. Empujas la pelota al tocarla y
 //    con (E) le das un golpe de cadera fuerte.
 //  · Las 3 Máscaras de Jade (Juego de Pelota, Cenote, Templo del Jaguar) abren la Gran Pirámide.
 //  · Después vienen 3 dimensiones seguidas: Xibalbá, el Cenote Sagrado y el Templo del Sol (dims15.js).
@@ -7623,17 +7623,17 @@ function nxBallSetup(scene, m, H) {
     g.fillStyle(0xd8c8a0, 0.18).fillRect(court.x0, court.y0, court.x1 - court.x0, court.y1 - court.y0);
     g.lineStyle(3, 0xf0e6c8, 0.6).strokeRect(court.x0, court.y0, court.x1 - court.x0, court.y1 - court.y0).lineBetween(cx, court.y0, cx, court.y1);
     g.lineStyle(2, 0x1a8a6a, 0.6).strokeCircle(cx, cy, 40);
-    // aros: el tuyo a la izquierda (oeste), el de los defensores a la derecha (este)
+    // aros: el tuyo a la izquierda (oeste), el del Defensor a la derecha (este)
     const hoopMe = { x: court.x0 + 22, y: cy }, hoopThem = { x: court.x1 - 22, y: cy };
     scene.add.image(hoopMe.x, hoopMe.y, 'nx-aro').setDepth(8.6).setScale(1.1);
     scene.add.image(hoopThem.x, hoopThem.y, 'nx-aro').setDepth(8.6).setScale(1.1).setTint(0xffb0a0);
     scene.add.text(hoopMe.x, hoopMe.y - 40, 'TU ARO', { fontFamily: 'monospace', fontSize: '10px', color: '#9affd8', stroke: '#000', strokeThickness: 3 }).setOrigin(0.5).setDepth(9.5);
-    scene.add.text(hoopThem.x, hoopThem.y - 40, 'DEFENSORES', { fontFamily: 'monospace', fontSize: '10px', color: '#ffb0a0', stroke: '#000', strokeThickness: 3 }).setOrigin(0.5).setDepth(9.5);
+    scene.add.text(hoopThem.x, hoopThem.y - 40, 'DEFENSOR', { fontFamily: 'monospace', fontSize: '10px', color: '#ffb0a0', stroke: '#000', strokeThickness: 3 }).setOrigin(0.5).setDepth(9.5);
     // pelota
     const ball = scene.physics.add.image(cx, cy, 'nx-pelota').setDepth(9.1).setScale(1.25);
     ball.body.setCircle(8).setBounce(0.85).setDrag(70).setMaxVelocity(520);
     scene.physics.add.collider(ball, walls); if (typeof mapBlockers !== 'undefined' && mapBlockers) scene.physics.add.collider(ball, mapBlockers);
-    // defensores (no se pueden vencer: son jugadores del juego sagrado)
+    // un solo Defensor (1 contra 1, partido parejo). No se puede vencer: es jugador del juego sagrado
     const defs = [];
     const mkDef = (x, y, role) => {
         const ok = nxC15Atlas(scene);
@@ -7642,10 +7642,10 @@ function nxBallSetup(scene, m, H) {
         scene.physics.add.collider(d, walls);
         defs.push(d); return d;
     };
-    mkDef(cx + 90, cy - 70, 'ataque'); mkDef(cx + 90, cy + 70, 'ataque'); mkDef(hoopThem.x - 40, cy, 'portero');
+    mkDef(cx + 110, cy, 'libre');   // ataca y, si la pelota va hacia su aro, vuelve a cuidarlo
     const score = scene.add.text(cx, R.y0 + 14, '', { fontFamily: 'monospace', fontSize: '13px', color: '#ffe8a8', stroke: '#000', strokeThickness: 4 }).setOrigin(0.5).setDepth(9.6);
     const B = { ball, defs, court, hoopMe, hoopThem, me: 0, them: 0, done: false, center: [cx, cy], score, lockUntil: 0, hitAt: 0, R };
-    B.refresh = () => score.setText('JUEGO DE PELOTA · Tú ' + B.me + ' – ' + B.them + ' Defensores');
+    B.refresh = () => score.setText('JUEGO DE PELOTA · Tú ' + B.me + ' – ' + B.them + ' Defensor');
     B.refresh();
     NX_L.ball15 = B;
     // golpe de cadera con (E)
@@ -7653,7 +7653,7 @@ function nxBallSetup(scene, m, H) {
         const dx = ball.x - player.x, dy = ball.y - player.y, L = Math.hypot(dx, dy) || 1; if (L > 46) return;
         ball.body.setVelocity(dx / L * 470, dy / L * 470); pickupBurst(s, ball.x, ball.y, 0xe0d0a0, 6); try { sfx('click'); } catch (e) {}
     } });
-    H.sign(330, 1100, 'Juego de Pelota: empuja la pelota con el cuerpo y dale un golpe de cadera (E) cerca de ella. Mete 3 goles en el aro de los Defensores (este) antes de que ellos metan 3 en el tuyo (oeste). No se les puede vencer: ¡quítales la pelota!');
+    H.sign(330, 1100, 'Juego de Pelota: empuja la pelota con el cuerpo y dale un golpe de cadera (E) cerca de ella. Partido 1 contra 1: mete 3 goles en el aro del Defensor (este) antes de que él meta 3 en el tuyo (oeste). No se le puede vencer: ¡quítale la pelota!');
 }
 function nxBallKickoff(scene, B, toMe) {
     B.ball.body.reset(B.center[0], B.center[1]); B.ball.body.setVelocity(0, 0);
@@ -7668,21 +7668,29 @@ function nxBallUpdate(scene, dt) {
     // el jugador empuja la pelota al tocarla
     const dpx = ball.x - player.x, dpy = ball.y - (player.y + 4), dp = Math.hypot(dpx, dpy);
     if (dp < 22 && now > B.lockUntil) { const v = player.body.velocity, sp = Math.max(240, Math.hypot(v.x, v.y) * 1.8); ball.body.setVelocity(dpx / (dp || 1) * sp, dpy / (dp || 1) * sp); }
-    // defensores
+    // el Defensor
     B.defs.forEach((d, i) => {
         let tx, ty, sp = 112;
         if (!playing || now < B.lockUntil) { tx = d.home[0]; ty = d.home[1]; sp = 90; }
         else if (d.role === 'portero') { tx = B.hoopThem.x - 46; ty = Phaser.Math.Clamp(ball.y, B.hoopThem.y - 70, B.hoopThem.y + 70); sp = 120; }
+        else if (d.role === 'libre') {
+            // 1 contra 1: se pone entre la pelota y su aro para quitártela y lanzarla al oeste;
+            // si la pelota entra a su zona, vuelve a cuidar su aro como portero
+            const hx = B.hoopThem.x - ball.x, hy = B.hoopThem.y - ball.y, hl = Math.hypot(hx, hy) || 1, off = Math.min(20, Math.max(0, hl - 30));
+            tx = ball.x + hx / hl * off; ty = ball.y + hy / hl * off; sp = 140;
+            if (ball.x > B.hoopThem.x - 240) { tx = B.hoopThem.x - 46; ty = Phaser.Math.Clamp(ball.y, B.hoopThem.y - 70, B.hoopThem.y + 70); sp = 150; }
+        }
         else { tx = ball.x + 18; ty = ball.y + (i ? 12 : -12); }   // se ponen detrás de la pelota para lanzarla al oeste
         const dx = tx - d.x, dy = ty - d.y, L = Math.hypot(dx, dy);
         if (L > 6) d.body.setVelocity(dx / L * sp, dy / L * sp); else d.body.setVelocity(0, 0);
         d.fr = (d.fr + dt * 0.012 * (L > 6 ? 1 : 0)) % 7;
         if (d.frame && d.texture.key === 'nx-c15') { d.setFrame('agu_w' + Math.floor(d.fr)); d.setFlipX(dx < 0); }
-        // patean hacia tu aro (oeste)
+        // patea hacia tu aro (oeste)
         if (playing && now > B.lockUntil && now > d.kickAt && Math.hypot(ball.x - d.x, ball.y - d.y) < 26) {
             d.kickAt = now + 450;
             const gx = B.hoopMe.x - ball.x, gy = (B.hoopMe.y - ball.y) + (Math.random() - 0.5) * 80, gl = Math.hypot(gx, gy) || 1;
-            ball.body.setVelocity(gx / gl * 340, gy / gl * 340);
+            const kp = d.role === 'libre' ? 420 : 340;   // el Defensor del 1 contra 1 patea más fuerte para que el partido siga siendo un reto
+            ball.body.setVelocity(gx / gl * kp, gy / gl * kp);
             if (d.setFrame && d.texture.key === 'nx-c15') d.setFrame('agu_a');
         }
         // si chocan contigo, te empujan
@@ -7695,14 +7703,14 @@ function nxBallUpdate(scene, dt) {
         if (B.me >= 3) {
             B.done = true; ball.body.setVelocity(0, 0); B.score.setColor('#7dffb0');
             B.defs.forEach(d => { d.body.setVelocity(0, 0); scene.tweens.add({ targets: d, alpha: 0.35, duration: 600 }); });
-            nxGive(scene, 120, 'potion_great', '¡Ganaste el Juego de Pelota 3–' + B.them + '! Los defensores te entregan la Máscara del Juego de Pelota.');
+            nxGive(scene, 120, 'potion_great', '¡Ganaste el Juego de Pelota 3–' + B.them + '! El Defensor te entrega la Máscara del Juego de Pelota.');
             nxMask15(scene, 'pelota'); return;
         }
         showMessage(scene, '¡Gol! (' + B.me + '–' + B.them + ')'); nxBallKickoff(scene, B);
     } else if (now > B.lockUntil && goal(B.hoopMe)) {
         B.them++; B.refresh(); pickupBurst(scene, B.hoopMe.x, B.hoopMe.y, 0xff5a3a, 20); scene.cameras.main.shake(180, 0.005);
-        if (B.them >= 3) { showMessage(scene, '¡Los Defensores ganaron el partido! Empieza otro.'); B.me = 0; B.them = 0; B.refresh(); }
-        else showMessage(scene, '¡Gol de los Defensores! (' + B.me + '–' + B.them + ')');
+        if (B.them >= 3) { showMessage(scene, '¡El Defensor ganó el partido! Empieza otro.'); B.me = 0; B.them = 0; B.refresh(); }
+        else showMessage(scene, '¡Gol del Defensor! (' + B.me + '–' + B.them + ')');
         nxBallKickoff(scene, B);
     }
     // si la pelota se escapa de la cancha, vuelve al centro
