@@ -4351,7 +4351,7 @@ async function nxNotifSchedule() {
         NX_NOTIF_IDS.forEach((id, i) => {
             const at = new Date(); at.setDate(at.getDate() + 1 + i); at.setHours(18, 0, 0, 0);
             const [title, body] = NX_NOTIF_TXT[i];
-            list.push({ id, title, body: i === 0 && streak > 1 ? '¡Llevas ' + streak + ' días seguidos! ' + body : body, schedule: { at, allowWhileIdle: true } });
+            list.push({ id, title, body: i === 0 && streak > 1 ? '¡Llevas ' + streak + ' días seguidos! ' + body : body, schedule: { at, allowWhileIdle: true }, isExactNotification: false });
         });
         await LN.schedule({ notifications: list });
         return true;
