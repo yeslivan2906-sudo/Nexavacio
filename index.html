@@ -13346,9 +13346,7 @@ try { const st = document.createElement('style'); st.textContent = 'body:has(#nx
         decals3(scene); if (!scene.textures.exists('nxa-bfly0')) decals2(scene);
         waterFx(scene, m, A, L);
         A.p3 = [];
-        // en diciembre, al Valle de Otoño (Laberinto 2) le cae también nieve, como la pantalla de inicio navideña
-        const amb3 = (AMB3[L] || []).slice(); if (L === 2 && new Date().getMonth() === 11) amb3.push(['nxa-snow', [0xffffff], 26, 'snow', 1]);
-        amb3.forEach(([tex, cols, n, mode, sc, add]) => {
+        (AMB3[L] || []).forEach(([tex, cols, n, mode, sc, add]) => {
             if (mode === 'sun') { const rooms = m.rooms.filter(R => (R.x1 - R.x0) >= 300 && (R.y1 - R.y0) >= 200).slice(0, n); rooms.forEach((R, i) => { const g = scene.add.graphics().setDepth(13).setBlendMode(ADD()), x = R.x0 + (R.x1 - R.x0) * 0.3, w = 80, h = R.y1 - R.y0;
                 g.fillStyle(cols[0], 1).fillPoints([{ x, y: R.y0 }, { x: x + w, y: R.y0 }, { x: x + w + h * 0.35, y: R.y1 }, { x: x + h * 0.35 - 30, y: R.y1 }], true); A.p3.push({ mode, g, ph: i * 1.9 }); }); return; }
             for (let i = 0; i < n; i++) { const o = scene.add.image(-999, -999, tex).setDepth(mode === 'mist' ? 26 : 28).setTint(cols[i % cols.length]).setAlpha(0); if (add) o.setBlendMode(ADD()); A.p3.push({ mode, o, sc, life: 0, ph: Math.random() * 6 }); }
