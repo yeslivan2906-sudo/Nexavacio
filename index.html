@@ -4674,6 +4674,13 @@ function nxFishTex(scene) {
     nxPixTex(scene, 'nxa-fish-o', NX_FISH_MAP, { o: '#5a240e', d: '#d65a18', m: '#ff8c28', s: '#ffc878', l: '#ffecc8', g: '#c05014', w: '#ffffff', e: '#140806', f: '#ffaa50' });
 }
 function nxKoiTex(scene) { nxPixTex(scene, 'nx-koi', NX_KOI_MAP, { o: '#6e2814', w: '#fff8ec', r: '#ff7020', e: '#140a0a' }); }
+// ---- Mariposas rediseñadas: alas con borde, manchas y antenas (2 cuadros de aleteo) ----
+// Van en grises para que el tinte de cada nivel les dé su color.
+const NX_BFLY_MAPS = [[".........a...a.........", ".oooo.....a.a.....oooo.", "orsrroo....h....oorrsro", "orwwwrroo..h..oorrwwwro", "oswwwwwrrooboorrwwwwwso", "orwwwwwwwmmbmmwwwwwwwro", ".owwwwwwmmmbmmmwwwwwwo.", "..oowwwmmmmbmmmmwwwoo..", "....oooommobommoooo....", "...oorwwmmmbmmmwwroo...", "..orswwwmmmbmmmwwwsro..", "..orwwwwmmmbmmmwwwwro..", "..oswwwwmmobommwwwwso..", "...orrwmmo.b.ommwrro...", "....oooo.......oooo....", "......................."], [".........a...a.........", "......oo..a.a..oo......", "......oro..h..oro......", "......owro.h.orwo......", "......owwroborwwo......", "......owwwmbmwwwo......", "......owwmmbmmwwo......", "......oowmmbmmwoo......", ".......ooooboooo.......", ".......ormmbmmro.......", "......oswmmbmmwso......", "......orwmmbmmwro......", "......oswmobomwso......", ".......ormobomro.......", ".......ooo...ooo.......", "......................."]];
+function nxBflyTex(scene) {
+    const pal = { o: '#282828', r: '#787878', s: '#ffffff', w: '#ffffff', m: '#cdcdcd', b: '#1e1e1e', h: '#1e1e1e', a: '#1e1e1e' };
+    nxPixTex(scene, 'nxa-bfly0', NX_BFLY_MAPS[0], pal); nxPixTex(scene, 'nxa-bfly1', NX_BFLY_MAPS[1], pal);
+}
 function nxTex172(scene) {
     const T = scene.textures;
     NX_CHERRY_PAL.forEach((p, i) => { if (!T.exists('canopy-cherry-' + i)) bufferToTexture(scene, 'canopy-cherry-' + i, paintTreeCanopyPal(p, 9900 + i * 7)); });
@@ -13182,7 +13189,7 @@ try { const st = document.createElement('style'); st.textContent = 'body:has(#nx
         cnv(scene, 'nxa-lily', 16, 12, c => { c.fillStyle = '#3a7a2a'; c.beginPath(); c.ellipse(8, 6, 7.5, 5.5, 0, 0.35, 6.0); c.lineTo(8, 6); c.fill(); c.fillStyle = '#5a9a3a'; c.fillRect(4, 4, 4, 1); });
         cnv(scene, 'nxa-lilyf', 16, 12, c => { c.fillStyle = '#3a7a2a'; c.beginPath(); c.ellipse(8, 6, 7.5, 5.5, 0, 0.35, 6.0); c.lineTo(8, 6); c.fill(); px(c, 6, 3, 0xffb8d8, 4, 3); px(c, 7, 2, 0xffd8e8, 2, 1); px(c, 7, 4, 0xffd040, 2, 1); });
         cnv(scene, 'nxa-mush', 12, 12, c => { px(c, 5, 6, 0xe8e0c8, 2, 5); px(c, 2, 3, 0xc83a3a, 8, 4); px(c, 3, 2, 0xc83a3a, 6, 1); px(c, 4, 4, 0xffffff, 1, 1); px(c, 7, 3, 0xffffff, 1, 1); });
-        for (let f = 0; f < 2; f++) cnv(scene, 'nxa-bfly' + f, 14, 10, c => { const w = f ? 3 : 6; px(c, 7 - w, 1, 0xffffff, w, 4); px(c, 8, 1, 0xffffff, w, 4); px(c, 7 - w + 1, 5, 0xe8e8e8, w - 1, 3); px(c, 8, 5, 0xe8e8e8, w - 1, 3); px(c, 7, 1, 0x1a1a1a, 1, 8); });
+        nxBflyTex(scene);
         cnv(scene, 'nxa-frog', 14, 12, c => { px(c, 2, 4, 0x4aa03a, 10, 6); px(c, 3, 2, 0x4aa03a, 3, 3); px(c, 8, 2, 0x4aa03a, 3, 3); px(c, 4, 3, 0x0a0a0a, 1, 1); px(c, 9, 3, 0x0a0a0a, 1, 1); px(c, 0, 8, 0x3a8a2a, 3, 3); px(c, 11, 8, 0x3a8a2a, 3, 3); px(c, 4, 7, 0xb8e08a, 6, 2); });
         cnv(scene, 'nxa-leaf', 8, 6, c => { px(c, 1, 1, 0x4a9a3a, 6, 4); px(c, 0, 2, 0x4a9a3a, 1, 2); px(c, 1, 3, 0x2a6a2a, 6, 1); });
     }
@@ -13247,7 +13254,7 @@ try { const st = document.createElement('style'); st.textContent = 'body:has(#nx
             A.steam = Array.from({ length: 14 }, () => ({ img: scene.add.image(-999, -999, 'nxa-puff').setDepth(26).setTint(0xf0f4f8).setAlpha(0), life: 0 }));
             A.roofSmoke = Array.from({ length: 6 }, () => ({ img: scene.add.image(-999, -999, 'nxa-puff').setDepth(30).setTint(0x5a5a62).setAlpha(0), life: 0 }));
         } else if (L === 15) {
-            A.bflies = Array.from({ length: 9 }, (_, i) => ({ img: scene.add.image(-999, -999, 'nxa-bfly0').setDepth(28).setScale(1.7).setTint([0xffd040, 0x6ad8ff, 0xff6aa8, 0xffffff, 0x9aff6a][i % 5]), life: 0 }));
+            A.bflies = Array.from({ length: 9 }, (_, i) => ({ img: scene.add.image(-999, -999, 'nxa-bfly0').setDepth(28).setScale(1.05).setTint([0xffd040, 0x6ad8ff, 0xff6aa8, 0xffffff, 0x9aff6a][i % 5]), life: 0 }));
             A.leaves = Array.from({ length: 10 }, () => ({ img: scene.add.image(-999, -999, 'nxa-leaf').setDepth(27).setScale(1.8).setTint(r() < 0.5 ? 0xffffff : 0xd8c060), life: 0 }));
             A.sun = [];
             m.rooms.forEach((R, i) => { if (A.sun.length >= 4 || (R.x1 - R.x0) < 400) return; const g = scene.add.graphics().setDepth(13).setBlendMode(ADD()), x = R.x0 + (R.x1 - R.x0) * 0.3, w = 80, h = R.y1 - R.y0;
@@ -13344,7 +13351,7 @@ try { const st = document.createElement('style'); st.textContent = 'body:has(#nx
     });
     // partículas de ambiente por laberinto: [textura, colores, cantidad, modo, tamaño, mezcla de luz]
     const AMB3 = {
-        1: [['nxa-leaf', [0xffffff, 0xb8e080], 8, 'fall', 1.6], ['nxa-bfly0', [0xffd040, 0xff8ad8, 0x8ad8ff, 0xffffff], 7, 'flutter', 1.6], ['nxa-glow', [0xfff0a0], 3, 'sun', 1, true]],
+        1: [['nxa-leaf', [0xffffff, 0xb8e080], 8, 'fall', 1.6], ['nxa-bfly0', [0xffd040, 0xff8ad8, 0x8ad8ff, 0xffffff], 7, 'flutter', 1], ['nxa-glow', [0xfff0a0], 3, 'sun', 1, true]],
         2: [['nxa-leaf', [0xff7a2a, 0xffc040, 0xd84a2a, 0xffa040], 22, 'fall', 1.9]],
         3: [['nxa-snow', [0xffffff], 36, 'snow', 1], ['nxa-glow', [0xdff4ff], 8, 'sparkle', 0.06, true]],
         4: [['nxa-sand', [0xe8d0a0, 0xd8b880], 26, 'wind', 1.4], ['nxa-glow', [0xfff0a0], 3, 'sun', 1, true], ['nxa-glow', [0xffe8a0], 10, 'sparkle', 0.05, true]],
@@ -13418,7 +13425,7 @@ try { const st = document.createElement('style'); st.textContent = 'body:has(#nx
     // ======================================================================
     const DIMAMB = {
         xibalba: [['nxa-glow', [0x7affb0, 0x6ad8ff], 16, 'rise', 0.09, true], ['nxa-puff', [0x1a2a2a], 5, 'mist', 2.4]],
-        cenote: [['nxa-glow', [0xfff0a0], 3, 'sun', 1, true], ['nxa-glow', [0x9affe8, 0xffffff], 14, 'sparkle', 0.06, true], ['nxa-bfly0', [0x6ad8ff, 0xffd040], 5, 'flutter', 1.6]],
+        cenote: [['nxa-glow', [0xfff0a0], 3, 'sun', 1, true], ['nxa-glow', [0x9affe8, 0xffffff], 14, 'sparkle', 0.06, true], ['nxa-bfly0', [0x6ad8ff, 0xffd040], 5, 'flutter', 1]],
         sol: [['nxa-glow', [0xffd040, 0xffa040], 18, 'sparkle', 0.07, true], ['nxa-glow', [0xff8a3a], 14, 'rise', 0.06, true], ['nxa-glow', [0xfff0a0], 3, 'sun', 1, true]],
         casa: [['nxa-puff', [0x6a4a8a], 6, 'mist', 2.4], ['nxa-glow', [0x9aff6a], 10, 'wisp', 0.12, true]],
         cementerio: [['nxa-puff', [0x8a9aa8], 8, 'mist', 2.8], ['nxa-glow', [0x7affe0, 0xb8fff0], 10, 'wisp', 0.13, true]],
@@ -13910,10 +13917,118 @@ function nxXmasGift(scene) {
     if (!n) return;
     try { writeSave(); } catch (e) {}
     let told = false; try { told = !!localStorage.getItem(NX_XMAS_TOLD); } catch (e) {}
-    const msg = told ? '🎄 Nuevo Traje Navideño para tu héroe. Póntelo en VESTUARIO.'
-        : '🎄 ¡Feliz Navidad! Te regalamos el TRAJE NAVIDEÑO para tus héroes. Póntelo en VESTUARIO.';
     try { localStorage.setItem(NX_XMAS_TOLD, '1'); } catch (e) {}
+    if (!told) { scene.time.delayedCall(1500, () => { try { nxXmasCard(scene); } catch (e) {} }); return; }
+    const msg = '🎄 Nuevo Traje Navideño para tu héroe. Póntelo en VESTUARIO.';
     scene.time.delayedCall(1800, () => { try { scene.sys.isActive() && showMessage(scene, msg); } catch (e) {} });
+}
+
+// ---------- tarjeta de fiesta (Navidad y Año Nuevo) ----------
+// Ventana bonita en el centro: se abre con rebote, pausa el juego y se cierra con ¡GRACIAS!.
+function nxFestT(es, en, pt, fr) { const L = typeof NX_LANG !== 'undefined' ? NX_LANG : 'es'; return ({ en, pt, fr })[L] || es; }
+function nxFestiveCard(scene, o) {
+    if (!scene || !scene.sys || !scene.sys.isActive() || scene.__festCard) return;
+    const W = 800, H = 500, cx = 400, cy = 245, pw = 400, ph = 250, objs = [];
+    const world = scene.physics && scene.physics.world, wasPaused = !world || world.isPaused;
+    if (world && !wasPaused) scene.physics.pause();
+    const C = scene.add.container(0, 0).setScrollFactor(0).setDepth(6000); scene.__festCard = C;
+    const dim = scene.add.rectangle(cx, H / 2, 3000, 3000, 0x000000, 0.62).setInteractive(); C.add(dim);
+    // fuegos artificiales o nieve detrás de la tarjeta
+    const fx = scene.add.container(0, 0); C.add(fx);
+    const P = scene.add.container(cx, cy); C.add(P);
+    const g = scene.add.graphics(); P.add(g);
+    g.fillStyle(0x000000, 0.35).fillRoundedRect(-pw / 2 + 6, -ph / 2 + 8, pw, ph, 18);
+    g.fillStyle(o.bg, 1).fillRoundedRect(-pw / 2, -ph / 2, pw, ph, 18);
+    g.fillStyle(o.bg2, 1).fillRoundedRect(-pw / 2 + 8, -ph / 2 + 8, pw - 16, ph - 16, 13);
+    g.lineStyle(4, 0xffd040, 1).strokeRoundedRect(-pw / 2, -ph / 2, pw, ph, 18);
+    g.lineStyle(2, o.edge, 1).strokeRoundedRect(-pw / 2 + 8, -ph / 2 + 8, pw - 16, ph - 16, 13);
+    // lucecitas en el borde de arriba
+    const bulbs = [], bc = o.bulbs;
+    for (let i = 0; i < 13; i++) { const b = scene.add.circle(-pw / 2 + 32 + i * ((pw - 64) / 12), -ph / 2 + 2, 5, bc[i % bc.length]).setStrokeStyle(2, 0x1a1a1a); P.add(b); bulbs.push(b); }
+    const ttl = scene.add.text(0, -ph / 2 + 44, o.title, { fontFamily: 'monospace', fontStyle: 'bold', fontSize: o.title.length > 18 ? '25px' : '30px', color: '#fff1a8', stroke: o.stroke, strokeThickness: 7, align: 'center' }).setOrigin(0.5); P.add(ttl);
+    if (o.icon) { const ic = o.icon(scene); if (ic) { ic.setPosition(0, -8); P.add(ic); scene.tweens.add({ targets: ic, y: -14, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' }); } }
+    const txt = scene.add.text(0, 52, o.text, { fontFamily: 'monospace', fontSize: '15px', color: '#ffffff', align: 'center', wordWrap: { width: pw - 50 }, lineSpacing: 4 }).setOrigin(0.5); P.add(txt);
+    const btn = scene.add.container(0, ph / 2 - 30), bg = scene.add.graphics();
+    bg.fillStyle(0x1e5c2a, 1).fillRoundedRect(-78, -18, 156, 38, 11); bg.fillStyle(0x3cb04a, 1).fillRoundedRect(-78, -20, 156, 36, 11); bg.lineStyle(2, 0xffd040, 1).strokeRoundedRect(-78, -20, 156, 36, 11);
+    const bt = scene.add.text(0, -2, nxFestT('¡GRACIAS!', 'THANK YOU!', 'OBRIGADO!', 'MERCI !'), { fontFamily: 'monospace', fontStyle: 'bold', fontSize: '18px', color: '#ffffff', stroke: '#14401c', strokeThickness: 4 }).setOrigin(0.5);
+    btn.add([bg, bt]); P.add(btn);
+    scene.tweens.add({ targets: btn, scale: 1.07, duration: 520, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    P.setScale(0.55).setAlpha(0);
+    scene.tweens.add({ targets: P, scale: 1, alpha: 1, duration: 380, ease: 'Back.easeOut' });
+    try { typeof sfx === 'function' && sfx(o.sound || 'open'); } catch (e) {}
+    // partículas
+    const parts = [];
+    const spawn = () => {
+        if (o.mode === 'fireworks') {
+            const x = 80 + Math.random() * (W - 160), y = 50 + Math.random() * 160, col = [0xffd040, 0xff5a7a, 0x6ad8ff, 0x9aff6a, 0xffffff, 0xc58aff][Math.floor(Math.random() * 6)];
+            for (let k = 0; k < 22; k++) {
+                const a = k / 22 * Math.PI * 2, sp = 60 + Math.random() * 70, r = scene.add.rectangle(x, y, 3, 3, col); fx.add(r);
+                parts.push({ r, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1100 + Math.random() * 400, max: 1500 });
+            }
+        } else {
+            const r = scene.add.rectangle(Math.random() * W, -6, 3, 3, 0xffffff, 0.9); fx.add(r);
+            parts.push({ r, vx: (Math.random() - 0.5) * 20, vy: 35 + Math.random() * 40, life: 14000, max: 14000, snow: true });
+        }
+    };
+    let acc = 0, t0 = 0;
+    const upd = (t, dt) => {
+        const d = Math.min(50, dt || 16); acc += d; t0 += d;
+        if (acc > (o.mode === 'fireworks' ? 650 : 90)) { acc = 0; spawn(); }
+        for (let i = parts.length - 1; i >= 0; i--) {
+            const p = parts[i]; p.life -= d;
+            if (!p.snow) p.vy += 70 * d / 1000;
+            p.r.x += p.vx * d / 1000; p.r.y += p.vy * d / 1000;
+            if (!p.snow) p.r.setAlpha(Math.max(0, p.life / p.max));
+            if (p.life <= 0 || p.r.y > H + 10) { p.r.destroy(); parts.splice(i, 1); }
+        }
+        bulbs.forEach((b, i) => b.setAlpha(((Math.floor(t0 / 320) + i) % 2) ? 1 : 0.45));
+    };
+    scene.events.on('update', upd);
+    if (o.mode === 'fireworks') { spawn(); spawn(); }
+    let shut = false;
+    const close = () => {
+        if (shut || t0 < 500) return; shut = true;
+        scene.events.off('update', upd);
+        try { typeof sfx === 'function' && sfx('click'); } catch (e) {}
+        scene.tweens.add({ targets: P, scale: 0.6, alpha: 0, duration: 200, ease: 'Back.easeIn', onComplete: () => {
+            C.destroy(); scene.__festCard = null;
+            if (world && !wasPaused) { try { scene.physics.resume(); } catch (e) {} }
+            if (o.after) try { o.after(); } catch (e) {}
+        } });
+    };
+    dim.on('pointerdown', close);
+    const keys = ['keydown-E', 'keydown-ENTER', 'keydown-SPACE'];
+    keys.forEach(k => scene.input.keyboard && scene.input.keyboard.once(k, close));
+    scene.events.once('shutdown', () => { scene.events.off('update', upd); scene.__festCard = null; });
+}
+function nxXmasCard(scene) {
+    nxFestiveCard(scene, {
+        title: nxFestT('¡FELIZ NAVIDAD!', 'MERRY CHRISTMAS!', 'FELIZ NATAL!', 'JOYEUX NOËL !'),
+        text: nxFestT('Te regalamos el TRAJE NAVIDEÑO para tus héroes.\nPóntelo en VESTUARIO.', 'We gave your heroes the CHRISTMAS OUTFIT.\nWear it in the WARDROBE.', 'Presenteamos seus heróis com o TRAJE NATALINO.\nVista-o no VESTIÁRIO.', 'Vos héros reçoivent la TENUE DE NOËL.\nPortez-la dans le VESTIAIRE.'),
+        bg: 0x7a1620, bg2: 0x12402a, edge: 0xffffff, stroke: '#8a1018',
+        bulbs: [0xff4040, 0xffd040, 0x40d060, 0x6ad8ff], mode: 'snow', sound: 'magic',
+        icon: s => { try { if (!s.textures.exists('nx-card-hat') && typeof nxHatCanvas === 'function') s.textures.addCanvas('nx-card-hat', nxHatCanvas(4)); return s.textures.exists('nx-card-hat') ? s.add.image(0, 0, 'nx-card-hat') : null; } catch (e) { return null; } }
+    });
+}
+
+// ---------- ¡Feliz Año Nuevo! 30 diamantes a quien juegue el 1 de enero ----------
+const NX_NY_GEMS = 30;
+function nxNewYearOn() { try { const d = new Date(); return d.getMonth() === 0 && d.getDate() === 1; } catch (e) { return false; } }
+function nxNewYearGift(scene) {
+    if (!nxNewYearOn() || typeof progressStats === 'undefined' || typeof gemCount === 'undefined') return;
+    const y = new Date().getFullYear();
+    progressStats.newYear = progressStats.newYear || [];
+    if (progressStats.newYear.includes(y)) return;
+    progressStats.newYear.push(y);
+    gemCount += NX_NY_GEMS;
+    try { writeSave(); } catch (e) {}
+    scene.time.delayedCall(1200, () => nxFestiveCard(scene, {
+        title: nxFestT('¡FELIZ AÑO NUEVO ' + y + '!', 'HAPPY NEW YEAR ' + y + '!', 'FELIZ ANO NOVO ' + y + '!', 'BONNE ANNÉE ' + y + ' !'),
+        text: nxFestT('Gracias por jugar Nexavacío.\nTe regalamos ' + NX_NY_GEMS + ' diamantes.', 'Thanks for playing Nexavacío.\nHere are ' + NX_NY_GEMS + ' diamonds for you.', 'Obrigado por jogar Nexavacío.\nVocê ganhou ' + NX_NY_GEMS + ' diamantes.', 'Merci de jouer à Nexavacío.\nVoici ' + NX_NY_GEMS + ' diamants pour vous.'),
+        bg: 0x1a1640, bg2: 0x0c0c26, edge: 0xc58aff, stroke: '#3a1a7a',
+        bulbs: [0xffd040, 0xc58aff, 0x6ad8ff, 0xff5a7a], mode: 'fireworks', sound: 'win',
+        icon: s => s.add.text(0, 0, '💎 +' + NX_NY_GEMS, { fontFamily: 'monospace', fontStyle: 'bold', fontSize: '34px', color: '#8ae8ff', stroke: '#0a2a4a', strokeThickness: 6 }).setOrigin(0.5)
+    }));
 }
 
 // ---------- pantalla de inicio decorada ----------
@@ -13966,7 +14081,7 @@ if (nxXmasOn()) {
             }
             if (game.scene.isActive('Game')) {
                 const G = game.scene.getScene('Game');
-                if (typeof player !== 'undefined' && player && player.active && (!G.__xmasT || Date.now() - G.__xmasT > 5000)) { G.__xmasT = Date.now(); nxXmasGift(G); }
+                if (typeof player !== 'undefined' && player && player.active && (!G.__xmasT || Date.now() - G.__xmasT > 5000)) { G.__xmasT = Date.now(); nxXmasGift(G); nxNewYearGift(G); }
             }
         } catch (e) { console.warn(e); }
     };
