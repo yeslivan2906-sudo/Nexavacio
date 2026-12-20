@@ -12385,9 +12385,9 @@ if (NXT2.phone) {
 // Antes el juego solo seguía cuando AdMob avisaba que el anuncio se cerró. Si ese aviso no llegaba,
 // la pantalla "CARGANDO EL ANUNCIO…" se quedaba quieta. Ahora también sigue al volver al juego,
 // con el botón "YA TERMINÉ EL ANUNCIO" o a los 2 minutos. El premio lo sigue confirmando el servidor con Google.
-if (typeof nxNative === 'function' && nxNative() && typeof nxPlugin === 'function' && nxPlugin('AdMob')) {
-    window.nxShowRewardedAd = async function (opts) {
-        const A = nxPlugin('AdMob');
+{
+    window.nxShowRewardedAdV2 = async function (opts) {
+        const A = typeof nxPlugin === 'function' ? nxPlugin('AdMob') : null;
         if (!A || !opts || !opts.unit || !opts.userId) return false;
         try {
             await nxAdsInit(A);
@@ -12424,6 +12424,7 @@ if (typeof nxNative === 'function' && nxNative() && typeof nxPlugin === 'functio
             killT = setTimeout(finish, 120000);
         });
     };
+    if (typeof nxNative === 'function' && nxNative() && typeof nxPlugin === 'function' && nxPlugin('AdMob')) window.nxShowRewardedAd = window.nxShowRewardedAdV2;
 }
 // ---------- anuncios por pestaña ----------
 function nxAdKind(W) { return W && W.tab === 4 ? 'gems' : 'coins'; }
@@ -12604,23 +12605,11 @@ function nxAdsReady() {
     } catch (e) { return false; }
 }
 // la función que muestra el video se crea siempre; adentro revisa en el momento si hay anuncios
+// (usa la misma lógica nueva: sigue al volver del anuncio aunque no llegue el aviso de cierre)
 if (typeof window.nxShowRewardedAd !== 'function') {
     window.nxShowRewardedAd = async function (opts) {
-        const A = nxAdsReady() ? nxPlugin('AdMob') : null;
-        if (!A || !opts || !opts.unit || !opts.userId) return false;
-        try {
-            await nxAdsInit(A);
-            await A.prepareRewardVideoAd({ adId: opts.unit, ssv: { userId: opts.userId } });
-            return await new Promise(resolve => {
-                let rewarded = false, done = false; const hs = [];
-                const end = v => { if (done) return; done = true; hs.forEach(h => h.then(x => x && x.remove && x.remove()).catch(() => {})); resolve(v); };
-                hs.push(A.addListener('onRewardedVideoAdReward', () => { rewarded = true; }));
-                hs.push(A.addListener('onRewardedVideoAdDismissed', () => end(rewarded)));
-                hs.push(A.addListener('onRewardedVideoAdFailedToShow', () => end(false)));
-                A.showRewardVideoAd().then(() => { rewarded = true; }).catch(() => end(false));
-                setTimeout(() => end(rewarded), 180000);
-            });
-        } catch (e) { console.warn('anuncio', e); return false; }
+        if (!nxAdsReady()) return false;
+        return window.nxShowRewardedAdV2(opts);
     };
 }
 // "¿hay anuncios?" ahora se pregunta en el momento (no al cargar)
