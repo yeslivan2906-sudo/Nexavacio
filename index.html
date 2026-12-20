@@ -12300,7 +12300,7 @@ async function apyWatch(scene, W) {
     if (scene.title.tw !== W) return;
     if (!ok) { W.busy = null; renderSupport(scene); twSay(scene, 'El video no terminó: no se dio premio. Puedes intentarlo otra vez.', '#ff9a8a'); return; }
     W.busy = 'premio'; renderSupport(scene);
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 16; i++) {
         try {
             if (CLOUD.dirty || CLOUD.inflight) await cloudPush();
             const r = await cloudRpc('nx_support_reward', { p_test: test });
@@ -12312,7 +12312,7 @@ async function apyWatch(scene, W) {
             return;
         } catch (e) {
             const m = String(e && e.message || e);
-            if (/anuncio_sin_verificar/.test(m) && i < 7) { await new Promise(r => setTimeout(r, 2000)); continue; }
+            if (/anuncio_sin_verificar/.test(m) && i < 15) { await new Promise(r => setTimeout(r, 2000)); continue; }
             if (scene.title.tw !== W) return;
             W.busy = null; renderSupport(scene); twSay(scene, apyErr(e), '#ff9a8a'); return;
         }
@@ -12381,6 +12381,50 @@ if (NXT2.phone) {
         return _t.call(this, x, y, text, style);
     };
 }
+// ---------- anuncio con premio: seguir aunque el aviso de "anuncio cerrado" no llegue ----------
+// Antes el juego solo seguía cuando AdMob avisaba que el anuncio se cerró. Si ese aviso no llegaba,
+// la pantalla "CARGANDO EL ANUNCIO…" se quedaba quieta. Ahora también sigue al volver al juego,
+// con el botón "YA TERMINÉ EL ANUNCIO" o a los 2 minutos. El premio lo sigue confirmando el servidor con Google.
+if (typeof nxNative === 'function' && nxNative() && typeof nxPlugin === 'function' && nxPlugin('AdMob')) {
+    window.nxShowRewardedAd = async function (opts) {
+        const A = nxPlugin('AdMob');
+        if (!A || !opts || !opts.unit || !opts.userId) return false;
+        try {
+            await nxAdsInit(A);
+            await A.prepareRewardVideoAd({ adId: opts.unit, ssv: { userId: opts.userId } });
+        } catch (e) { return false; }
+        return await new Promise(resolve => {
+            let rewarded = false, done = false, away = false, shown = false, backT = null, killT = null;
+            const hs = [], offs = [];
+            const end = v => {
+                if (done) return; done = true;
+                clearTimeout(backT); clearTimeout(killT);
+                window.__nxAdEnd = null; window.__nxAdShown = false;
+                hs.forEach(h => Promise.resolve(h).then(x => x && x.remove && x.remove()).catch(() => {}));
+                offs.forEach(f => { try { f(); } catch (e) {} });
+                resolve(v);
+            };
+            // sin el aviso de premio igual se pide: el servidor solo paga si Google confirmó el anuncio
+            const finish = () => end(rewarded ? true : 'revisar');
+            const on = (P, ev, fn) => { try { const h = P.addListener(ev, fn); if (h) hs.push(h); } catch (e) {} };
+            const dom = (T, ev, fn) => { try { T.addEventListener(ev, fn); offs.push(() => T.removeEventListener(ev, fn)); } catch (e) {} };
+            const leave = () => { away = true; };
+            const back = () => { if (!away || done) return; clearTimeout(backT); backT = setTimeout(finish, 1500); };
+            on(A, 'onRewardedVideoAdReward', () => { rewarded = true; });
+            on(A, 'onRewardedVideoAdShowed', () => { shown = true; away = true; window.__nxAdShown = true; });
+            on(A, 'onRewardedVideoAdDismissed', finish);
+            on(A, 'onRewardedVideoAdFailedToShow', () => end(false));
+            dom(document, 'visibilitychange', () => { document.hidden ? leave() : back(); });
+            dom(document, 'pause', leave); dom(document, 'resume', back);
+            dom(window, 'blur', leave); dom(window, 'focus', back);
+            const App = nxPlugin('App');
+            if (App && App.addListener) { on(App, 'pause', leave); on(App, 'resume', back); }
+            window.__nxAdEnd = finish;
+            A.showRewardVideoAd().then(() => { rewarded = true; }).catch(() => { if (!shown && !away) end(false); });
+            killT = setTimeout(finish, 120000);
+        });
+    };
+}
 // ---------- anuncios por pestaña ----------
 function nxAdKind(W) { return W && W.tab === 4 ? 'gems' : 'coins'; }
 function nxAdAmount(W, k) { const A = W.ads || {}; return k === 'gems' ? (A.gems || 10) : (A.coins || 100); }
@@ -12417,7 +12461,7 @@ storeAdButton = function (scene, W, { add, txt, g }) {
         const claim = async () => {
             W.ad = { state: 'sending' }; renderStore(scene);
             let r = await cloudAdReward(k);
-            for (let t = 0; t < 8 && !r.ok && r.wait && scene.title.tw === W; t++) { await new Promise(res => setTimeout(res, 2000)); r = await cloudAdReward(k); }
+            for (let t = 0; t < 15 && !r.ok && r.wait && scene.title.tw === W; t++) { await new Promise(res => setTimeout(res, 2000)); r = await cloudAdReward(k); }
             if (scene.title.tw !== W) return;
             if (r.ok) { W.save = loadSave(); W.ads = Object.assign({}, W.ads || { ready: true }, { left: r.left }); W.ad = { state: 'ok', kind: r.kind, n: r.credited, left: r.left }; try { sfx('coin'); } catch (e) {} }
             else W.ad = { state: 'fail', msg: r.msg };
@@ -12429,6 +12473,8 @@ storeAdButton = function (scene, W, { add, txt, g }) {
             setTimeout(tick, 1000); return;
         }
         W.ad = { state: 'watching' }; renderStore(scene);
+        // si al volver del anuncio la pantalla se queda esperando, aparece un botón para seguir
+        setTimeout(() => { if (scene.title.tw === W && W.ad && W.ad.state === 'watching') { W.ad.canEnd = true; renderStore(scene); } }, 12000);
         Promise.resolve(window.nxShowRewardedAd({ unit: W.ads && W.ads.unit, userId: CLOUD.user && CLOUD.user.id })).then(ok => {
             if (scene.title.tw !== W) return;
             if (ok) claim(); else { W.ad = { state: 'fail', msg: 'El anuncio no terminó: no se dio premio. Puedes intentarlo otra vez.' }; renderStore(scene); }
@@ -12453,6 +12499,10 @@ storeAdButton = function (scene, W, { add, txt, g }) {
         } else if (Y.state === 'watching') {
             T(200, '🎬 CARGANDO EL ANUNCIO…', 15, UIK.goldS, { fontStyle: 'bold' });
             T(262, 'Míralo hasta el final y recibes ' + prize + '.\nNo tienes que tocar el anuncio.', 12, UIK.sub);
+            if (Y.canEnd || window.__nxAdShown) {
+                uikButton(gg, 265, 340, 270, 40, 'go', 12); T(359, 'YA TERMINÉ EL ANUNCIO', 13, uikBtnText('go'), { fontStyle: 'bold' });
+                add(scene.add.zone(400, 360, 270, 44).setInteractive({ useHandCursor: true })).on('pointerdown', () => { if (typeof window.__nxAdEnd === 'function') window.__nxAdEnd(); });
+            }
         } else {
             T(190, 'ANUNCIO DE PRUEBA', 16, UIK.goldS, { fontStyle: 'bold' });
             T(262, 'Tu premio (' + prize + ') llega en ' + Y.t + ' s…', 13, UIK.sub);
