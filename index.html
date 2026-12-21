@@ -12426,6 +12426,25 @@ if (NXT2.phone) {
     };
     if (typeof nxNative === 'function' && nxNative() && typeof nxPlugin === 'function' && nxPlugin('AdMob')) window.nxShowRewardedAd = window.nxShowRewardedAdV2;
 }
+// ---------- premios del servidor: que se vean de una vez ----------
+// El servidor guarda los premios (anuncios, compras, apoyo) como "crédito pendiente" y los suma a la partida
+// en el siguiente guardado. Antes el juego solo recargaba la partida (sin guardar), así que decía
+// "PREMIO RECIBIDO" pero las monedas no subían hasta guardar otra cosa. Ahora, después de recargar,
+// guarda una vez para que el servidor sume el crédito y el juego muestre el total nuevo.
+{
+    const _rlSlot = cloudReloadSlot;
+    cloudReloadSlot = async function () {
+        const ok = await _rlSlot.apply(this, arguments);
+        try {
+            if (ok && typeof cloudIsUser === 'function' && cloudIsUser()) {
+                if (CLOUD.inflight) { try { await CLOUD.inflight; } catch (e) {} }
+                CLOUD.dirty = true;
+                await cloudPush();
+            }
+        } catch (e) {}
+        return ok;
+    };
+}
 // ---------- anuncios por pestaña ----------
 function nxAdKind(W) { return W && W.tab === 4 ? 'gems' : 'coins'; }
 function nxAdAmount(W, k) { const A = W.ads || {}; return k === 'gems' ? (A.gems || 10) : (A.coins || 100); }
