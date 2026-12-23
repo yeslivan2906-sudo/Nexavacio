@@ -12178,6 +12178,192 @@ Object.assign(LEG_FX, {
     }
 });
 function D_ROOT(t) { return 6 + t.y / 1e4 + 0.01; }
+
+// ======================================================================
+// ARMAS COMPRADAS: COLOR Y EFECTO PROPIO (23 dic 2026)
+//  · Las 6 legendarias que faltaban (Espada Aurora, Garras del Fénix, Martillo del Trueno,
+//    Dagas de la Luna Verde, Lanza Estelar, Bastón de la Tormenta Azul) ganan color que cambia,
+//    brillo bajo el personaje y un poder propio, como las otras legendarias.
+//  · Raras, poco comunes y épicas: el tajo y los disparos salen del color de su gema.
+//  · Épicas: brillo suave de su color y, cada 5 golpes, un estallido que daña alrededor
+//    (60 % del daño). Contra jefes hace daño normal y nunca aturde.
+// ======================================================================
+Object.assign(LEG, {
+    darian_aurora:  { fx: 'dawncross', every: 4, cols: [0x9cf2ff, 0xffe070, 0xffffff] },
+    kira_fenix:     { fx: 'phoenix',   every: 4, cols: [0xff8a3a, 0xffd050, 0xff3a2a] },
+    bronn_trueno:   { fx: 'thunder',   every: 3, cols: [0xfff07a, 0x9ad8ff, 0xffffff] },
+    nyra_luna:      { fx: 'moondance', every: 4, cols: [0x58f0a0, 0xc8ffe0, 0x2acf7a] },
+    astra_estelar:  { fx: 'starlance', every: 4, cols: [0xd0a0ff, 0xfff2a0, 0xffffff] },
+    elyon_tormenta: { fx: 'bluestorm', every: 4, cols: [0x5aa8ff, 0x9cf2ff, 0xffffff] }
+});
+Object.assign(LEG_FX_ID, { dawncross: 'legDawnCross', phoenix: 'legPhoenix', thunder: 'legThunder', moondance: 'legMoonDance', starlance: 'legStarLance', bluestorm: 'legBlueStorm' });
+Object.assign(LEG_FX_TEXT, {
+    legDawnCross: 'Cruz del alba: cada 4 golpes, dos rayos de luz en cruz cortan a todos los de alrededor',
+    legPhoenix: 'Alas del fénix: cada 4 golpes, un anillo de fuego a tu alrededor quema 2 veces',
+    legThunder: 'Trueno: cada 3 golpes cae un rayo sobre el enemigo y salta a 2 cercanos',
+    legMoonDance: 'Danza lunar: cada 4 golpes, 6 dagas de luna salen girando a tu alrededor',
+    legStarLance: 'Estocada estelar: cada 4 golpes, una lanza de estrellas atraviesa la línea',
+    legBlueStorm: 'Tormenta azul: cada 4 hechizos, una nube de tormenta lanza 4 rayos sobre el enemigo',
+    nxEpicBurst: 'Golpe de poder: cada 5 golpes, estallido de su color que daña alrededor'
+});
+['darian_aurora', 'kira_fenix', 'bronn_trueno', 'nyra_luna', 'astra_estelar', 'elyon_tormenta'].forEach(id => {
+    const it = ITEMS[id]; if (!it || !LEG[id]) return;
+    const ef = LEG_FX_ID[LEG[id].fx];
+    it.effects = (it.effects || []).filter(x => x !== ef).concat([ef]); it.legFx = LEG[id].fx;
+    LEG_PAID.add(id);
+});
+Object.assign(LEG_FX, {
+    dawncross(scene, e, id) {
+        const x = e.x, y = e.y, len = 85;
+        legTitle(scene, '¡CRUZ DEL ALBA!', '#9cf2ff');
+        [Math.PI / 4, -Math.PI / 4].forEach((a, i) => {
+            const dx = Math.cos(a) * len, dy = Math.sin(a) * len;
+            scene.time.delayedCall(i * 90, () => legLine(scene, x - dx, y - dy, x + dx, y + dy, i ? 0xffe070 : 0x9cf2ff, 6, 340));
+        });
+        legBurst(scene, x, y, 0xffffff, 10, 36);
+        legNear(x, y, 70).forEach(t => legDamage(scene, t, 0.9));
+    },
+    phoenix(scene, e, id) {
+        legTitle(scene, '¡ALAS DEL FÉNIX!', '#ffb050');
+        [0, 1].forEach(i => scene.time.delayedCall(i * 450, () => {
+            if (!player?.active) return;
+            const x = player.x, y = player.y, r = scene.add.circle(x, y, 14, 0xff8a3a, 0.22).setDepth(9).setStrokeStyle(4, 0xffd050, 0.95);
+            scene.tweens.add({ targets: r, radius: 78, alpha: 0, duration: 420, onComplete: () => r.destroy() });
+            legBurst(scene, x, y, i ? 0xffd050 : 0xff5a2a, 12, 70);
+            legNear(x, y, 78).forEach(t => legDamage(scene, t, 0.45));
+        }));
+    },
+    thunder(scene, e, id) {
+        const hit = (t, mult) => {
+            legBolt(scene, t.x + 18, t.y - 240, t.x, t.y, 0xfff07a);
+            legBurst(scene, t.x, t.y, 0x9ad8ff, 8, 26);
+            legDamage(scene, t, mult);
+            if (!legIsBoss(t) && legAlive(t)) t.stunUntil = Math.max(t.stunUntil || 0, scene.time.now + 400);
+        };
+        legTitle(scene, '¡TRUENO!', '#fff07a');
+        scene.cameras?.main?.shake(110, 0.004);
+        const first = legAlive(e) ? e : null;
+        if (first) hit(first, 1); else legBolt(scene, e.x + 18, e.y - 240, e.x, e.y, 0xfff07a);
+        legNear(e.x, e.y, 120, first).slice(0, 2).forEach((t, i) => scene.time.delayedCall(120 + i * 110, () => {
+            if (!legAlive(t)) return; legBolt(scene, e.x, e.y, t.x, t.y, 0x9ad8ff); hit(t, 0.6);
+        }));
+    },
+    moondance(scene, e, id) {
+        legTitle(scene, '¡DANZA LUNAR!', '#58f0a0');
+        const x0 = player.x, y0 = player.y, done = new Set();
+        for (let k = 0; k < 6; k++) {
+            const a = k / 6 * Math.PI * 2, d = scene.add.ellipse(x0, y0, 16, 5, 0x58f0a0, 1).setDepth(31).setStrokeStyle(1.5, 0xc8ffe0, 1).setRotation(a);
+            scene.tweens.add({ targets: d, x: x0 + Math.cos(a) * 95, y: y0 + Math.sin(a) * 95, angle: d.angle + 540, duration: 420, ease: 'Sine.Out',
+                onUpdate: () => { legNear(d.x, d.y, 16).forEach(t => { if (done.has(t)) return; done.add(t); legBurst(scene, t.x, t.y, 0x58f0a0, 6, 18); legDamage(scene, t, 0.55); }); },
+                onComplete: () => scene.tweens.add({ targets: d, alpha: 0, duration: 150, onComplete: () => d.destroy() }) });
+        }
+    },
+    starlance(scene, e, id) {
+        const a = legAimFrom(e), len = 210, x2 = player.x + Math.cos(a) * len, y2 = player.y + Math.sin(a) * len;
+        legTitle(scene, '¡ESTOCADA ESTELAR!', '#d0a0ff');
+        legLine(scene, player.x, player.y, x2, y2, 0xd0a0ff, 7, 360);
+        for (let k = 1; k <= 5; k++) {
+            const sx = player.x + Math.cos(a) * len * k / 5, sy = player.y + Math.sin(a) * len * k / 5;
+            const st = scene.add.star(sx, sy, 5, 3, 7, 0xfff2a0, 1).setDepth(32);
+            scene.tweens.add({ targets: st, angle: 180, scale: 1.6, alpha: 0, delay: k * 30, duration: 380, onComplete: () => st.destroy() });
+        }
+        legLineHits(player.x, player.y, a, len, 26).forEach((t, i) => scene.time.delayedCall(i * 40, () => legDamage(scene, t, 1)));
+    },
+    bluestorm(scene, e, id) {
+        const target = legAlive(e) ? e : null;
+        let x = e.x, y = e.y;
+        const cloud = scene.add.ellipse(x, y - 70, 70, 26, 0x2a3a5a, 0.85).setDepth(33).setStrokeStyle(2, 0x5aa8ff, 0.9);
+        legTitle(scene, '¡TORMENTA AZUL!', '#9cf2ff');
+        [0, 1, 2, 3].forEach(i => scene.time.delayedCall(250 + i * 450, () => {
+            if (target && legAlive(target)) { x = target.x; y = target.y; }
+            cloud.setPosition(x, y - 70);
+            const bx = x + (Math.random() - 0.5) * 30, by = y + (Math.random() - 0.5) * 20;
+            legBolt(scene, bx, y - 62, bx, by, 0x9cf2ff); legBurst(scene, bx, by, 0x5aa8ff, 6, 22);
+            legNear(bx, by, 50).forEach(t => legDamage(scene, t, 0.35));
+            if (i === 3) scene.tweens.add({ targets: cloud, alpha: 0, duration: 300, onComplete: () => cloud.destroy() });
+        }));
+    }
+});
+
+// ---- Raras, poco comunes y épicas: color propio ----
+const NXW = { n: 0, lastAtk: -1, aura: null };
+function nxwHex(s) { return typeof s === 'string' && /^#[0-9a-f]{6}$/i.test(s) ? parseInt(s.slice(1), 16) : null; }
+function nxwRgb(s) { if (typeof s !== 'string') return null; const m = s.split(',').map(Number); return m.length === 3 && m.every(v => v >= 0 && v <= 255) ? (m[0] << 16) | (m[1] << 8) | m[2] : null; }
+function nxwLighten(c, k) { const r = c >> 16 & 255, g = c >> 8 & 255, b = c & 255; return (Math.round(r + (255 - r) * k) << 16) | (Math.round(g + (255 - g) * k) << 8) | Math.round(b + (255 - b) * k); }
+// Arma comprada (no legendaria, no la básica) que tiene colores propios.
+function nxwWeapon() {
+    const id = typeof equipped !== 'undefined' && equipped && equipped.weapon;
+    if (!id || id === 'sword_energy' || (typeof legWeapon === 'function' && legWeapon())) return null;
+    const it = ITEMS[id], def = typeof VA_WEAPONS !== 'undefined' && VA_WEAPONS[id];
+    if (!it || it.slot !== 'weapon' || !def) return null;
+    const gem = nxwHex(def.gem), glow = nxwRgb(def.glow);
+    const main = gem != null ? gem : glow; if (main == null) return null;
+    return { id, epic: it.rarity === 'epico', main, glow: glow != null ? glow : nxwLighten(main, 0.35), light: nxwLighten(main, 0.6) };
+}
+if (typeof nxLegAC === 'function') {
+    const _ac = nxLegAC;
+    nxLegAC = function (AC) {
+        const out = _ac(AC), w = nxwWeapon();
+        return w ? [w.main, w.light, w.glow] : out;
+    };
+}
+if (typeof fireProjectile === 'function') {
+    const _fpw = fireProjectile;
+    fireProjectile = function (scene, kind, opts) {
+        const p = _fpw(scene, kind, opts), w = nxwWeapon();
+        if (p && w && !p.legNoProc) { p.setTint(w.light); if (p.glow) p.glow.setFillStyle(w.main, 0.4); }
+        return p;
+    };
+}
+// Épicas: cada 5 golpes, golpe de poder.
+function nxwEpicBurst(scene, e, w) {
+    const x = e.x, y = e.y;
+    const r = scene.add.circle(x, y, 10, w.main, 0.3).setDepth(30).setStrokeStyle(3, w.light, 1);
+    scene.tweens.add({ targets: r, radius: 58, alpha: 0, duration: 320, ease: 'Cubic.Out', onComplete: () => r.destroy() });
+    legBurst(scene, x, y, w.light, 10, 44);
+    scene.cameras?.main?.shake(80, 0.003);
+    legNear(x, y, 58).forEach(t => legDamage(scene, t, 0.6));
+}
+if (typeof nxLegHit === 'function') {
+    const _lh = nxLegHit;
+    nxLegHit = function (scene, e, rd, src, proj) {
+        _lh(scene, e, rd, src, proj);
+        if (NXLEG.inProc || (proj && proj.legNoProc) || !scene || !player?.active || !e) return;
+        const w = nxwWeapon(); if (!w || !w.epic) return;
+        if (src === 'melee') { const t = scene.time.now; if (t === NXW.lastAtk) return; NXW.lastAtk = t; }
+        NXW.n++; if (NXW.n % 5 !== 0) return;
+        const ex = e.x, ey = e.y;
+        scene.time.delayedCall(70, () => {
+            if (!player?.active || !scene.sys || !scene.sys.isActive()) return;
+            nxwEpicBurst(scene, legAlive(e) ? e : { x: ex, y: ey }, w);
+        });
+    };
+}
+// Épicas: brillo suave de su color bajo el personaje.
+function nxwAuraSync(scene) {
+    const w = nxwWeapon(), A = NXW.aura, want = w && w.epic;
+    if (A && (!want || !A.g.active || A.scene !== scene)) { if (A.g.active) A.g.destroy(); A.scene?.events?.off('update', A.fn); NXW.aura = null; }
+    if (!want || NXW.aura || !scene || !scene.add || !player?.active) return;
+    const g = scene.add.graphics().setDepth(8.5);
+    const fn = () => {
+        if (!g.active || !player?.active) return;
+        const v = nxwWeapon(); if (!v || !v.epic) { g.clear(); return; }
+        const t = Date.now();
+        g.clear().setPosition(player.x, player.y + 14);
+        g.fillStyle(v.main, 0.13).fillEllipse(0, 0, 40, 13);
+        g.lineStyle(1.5, v.light, 0.55).strokeEllipse(0, 0, 36 + Math.sin(t / 260) * 3, 12 + Math.sin(t / 260));
+    };
+    scene.events.on('update', fn);
+    NXW.aura = { g, fn, scene };
+}
+if (typeof recalcStats === 'function') {
+    const _rsw = recalcStats;
+    recalcStats = function (scene) { _rsw(scene); try { nxwAuraSync(scene); } catch (err) {} };
+}
+Object.keys(ITEMS).forEach(id => {
+    const it = ITEMS[id];
+    if (it && it.slot === 'weapon' && it.rarity === 'epico' && !LEG[id]) it.effects = (it.effects || []).filter(x => x !== 'nxEpicBurst').concat(['nxEpicBurst']);
+});
 // "Detección ++40" y "Bonus tesoros ++15%": el texto ya pone el signo, el formato no debe repetirlo
 if (STAT_LABEL.find) STAT_LABEL.find[3] = v => v + '';
 if (STAT_LABEL.treasure) STAT_LABEL.treasure[3] = v => v + '%';
