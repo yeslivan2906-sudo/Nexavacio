@@ -14598,6 +14598,18 @@ const NXE={
   sxtentm:{src:"recursos/e132dcef149b.webp",cw:28,ch:60,atlas:"sea-monm",keys:{"tent0":0,"tent1":1}},
   sxtha:{src:"recursos/645ab3c37111.webp",cw:160,ch:128,atlas:"sea-mon",keys:{"tha0":0,"tha1":1,"tha2":2,"tha3":3}},
   sxtham:{src:"recursos/1a27cb21054b.webp",cw:160,ch:128,atlas:"sea-monm",keys:{"tha0":0,"tha1":1,"tha2":2,"tha3":3}},
+  fxsalam:{src:"recursos/2a840afcbec0.webp",cw:60,ch:32,atlas:"forge-mon",keys:{"salam0":0,"salam1":1,"salam2":2,"salam3":3,"salam4":4}},
+  fxsalamm:{src:"recursos/1d623bf18db1.webp",cw:60,ch:32,atlas:"forge-monm",keys:{"salam0":0,"salam1":1,"salam2":2,"salam3":3,"salam4":4}},
+  fxgolem:{src:"recursos/f7cdad9ac3ae.webp",cw:60,ch:64,atlas:"forge-mon",keys:{"golem0":0,"golem1":1,"golem2":2,"golem3":3,"golem4":4}},
+  fxgolemm:{src:"recursos/0946ad578f25.webp",cw:60,ch:64,atlas:"forge-monm",keys:{"golem0":0,"golem1":1,"golem2":2,"golem3":3,"golem4":4}},
+  fxbat:{src:"recursos/5bdf25ae7fb2.webp",cw:48,ch:32,atlas:"forge-mon",keys:{"bat0":0,"bat1":1,"bat2":2,"bat3":3,"bat4":4}},
+  fxbatm:{src:"recursos/a88e97905bd0.webp",cw:48,ch:32,atlas:"forge-monm",keys:{"bat0":0,"bat1":1,"bat2":2,"bat3":3,"bat4":4}},
+  fxenano:{src:"recursos/27e0a0c853c0.webp",cw:44,ch:52,atlas:"forge-mon",keys:{"enano0":0,"enano1":1,"enano2":2,"enano3":3,"enano4":4}},
+  fxenanom:{src:"recursos/e0a94288162e.webp",cw:44,ch:52,atlas:"forge-monm",keys:{"enano0":0,"enano1":1,"enano2":2,"enano3":3,"enano4":4}},
+  fxpipe:{src:"recursos/90078ed8a7a5.webp",cw:32,ch:60,atlas:"forge-mon",keys:{"pipe0":0,"pipe1":1}},
+  fxpipem:{src:"recursos/18ca9afafb93.webp",cw:32,ch:60,atlas:"forge-monm",keys:{"pipe0":0,"pipe1":1}},
+  fxvul:{src:"recursos/00b0686e5788.webp",cw:160,ch:128,atlas:"forge-mon",keys:{"vul0":0,"vul1":1,"vul2":2,"vul3":3}},
+  fxvulm:{src:"recursos/daed3b00294f.webp",cw:160,ch:128,atlas:"forge-monm",keys:{"vul0":0,"vul1":1,"vul2":2,"vul3":3}},
   eryn:{src:"recursos/39880e08257f.webp",cw:152,ch:172,atlas:"souls-mon",keys:{"eryn0":0,"eryn1":1,"eryn2":2,"eryn3":3,"eryn4":4}},
   erynm:{src:"recursos/314604f4003c.webp",cw:152,ch:172,atlas:"souls-monm",keys:{"eryn0":0,"eryn1":1,"eryn2":2,"eryn3":3,"eryn4":4}},
   chronax:{src:"recursos/f2a4d77df378.webp",cw:120,ch:144,atlas:"cx-boss",keys:{"cx10":0,"cx11":1,"cx12":2,"cx13":3,"cx20":4,"cx21":5,"cx22":6,"cx23":7,"cx30":8,"cx31":9,"cx32":10,"cx33":11}}
@@ -14633,6 +14645,14 @@ wrap("makeScarecrow",e=>{NXE.done.scare&&grow(e,1.2)});
 wrap("createSnowTextures",(r,scene)=>nxeApply(scene,["acech"]));
 wrap("smReady",(r,scene)=>{const L=["eryn", "erynm", "smwisp", "smwispm", "smtreant", "smtreantm", "smshroom", "smshroomm", "smwolf", "smwolfm", "smroot", "smrootm"].filter(k=>!NXE.done[k]);L.length&&nxeApply(scene,L)});
 wrap("sxReady",(r,scene)=>{const L=["sxpez", "sxpezm", "sxcangrejo", "sxcangrejom", "sxmedusa", "sxmedusam", "sxahogado", "sxahogadom", "sxtent", "sxtentm", "sxtha", "sxtham"].filter(k=>!NXE.done[k]);L.length&&nxeApply(scene,L)});
+wrap("fxReady",(r,scene)=>{const L=["fxsalam", "fxsalamm", "fxgolem", "fxgolemm", "fxbat", "fxbatm", "fxenano", "fxenanom", "fxpipe", "fxpipem", "fxvul", "fxvulm"].filter(k=>!NXE.done[k]);L.length&&nxeApply(scene,L)});
+const nxeAtlasAll=scene=>{const T=scene&&scene.textures;if(!T)return;const L=Object.keys(NXE.sheets).filter(k=>NXE.sheets[k].atlas&&!NXE.done[k]&&T.exists(NXE.sheets[k].atlas));L.length&&nxeApply(scene,L)};
+const nxeWrapReady=o=>{if(!o||typeof o.ready!=="function"||o.ready.__nxe)return;const f=o.ready,w=function(scene){const r=f.apply(this,arguments);try{nxeAtlasAll(scene)}catch(err){}return r};w.__nxe=!0;o.ready=w};
+try{typeof SM_KINDS!=="undefined"&&Object.values(SM_KINDS).forEach(nxeWrapReady)}catch(err){}
+try{[typeof TH_SKIN_SEA!=="undefined"&&TH_SKIN_SEA,typeof VULKHAR_SKIN!=="undefined"&&VULKHAR_SKIN,typeof RLM_ECHO_SKIN!=="undefined"&&RLM_ECHO_SKIN].forEach(nxeWrapReady)}catch(err){}
+["sxReady","fxReady","reReady","rgReady"].forEach(n=>wrap(n,(r,scene)=>nxeAtlasAll(scene)));
+wrap("makeSoulMon",(e,scene)=>nxeAtlasAll(scene));
+wrap("makeThalassor",(e,scene)=>nxeAtlasAll(scene));
 wrap("cxReady",(r,scene)=>{NXE.done.chronax||nxeApply(scene,["chronax"])});
 wrap("makeTpScorpion",e=>{nxeAnim(e),nxeFaceByFlip(e)});
 wrap("makeTpBeetle",e=>{nxeAnim(e),nxeFaceByFlip(e)});
