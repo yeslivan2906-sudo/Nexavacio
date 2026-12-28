@@ -14576,6 +14576,28 @@ const NXE={
   scare:{src:"recursos/0dd7d6706fb2.webp",cw:36,ch:44,keys:{"scare-idle-0":0,"scare-idle-1":1,"scare-walk-0":2,"scare-walk-1":3,"scare-swing-0":4,"scare-swing-1":5}},
   crow:{src:"recursos/fae482c18932.webp",cw:26,ch:20,keys:{"crow-perch":0,"crow-fly0":1,"crow-fly1":2}},
   acech:{src:"recursos/9f65ce521243.webp",cw:40,ch:34,keys:{"acechador-mound":0,"acechador-warn":1,"acechador-up":2}},
+  smwisp:{src:"recursos/1e6241860ba9.webp",cw:36,ch:44,atlas:"souls-mon",keys:{"wisp0":0,"wisp1":1,"wisp2":2,"wisp3":3,"wisp4":4}},
+  smwispm:{src:"recursos/1beaf22016af.webp",cw:36,ch:44,atlas:"souls-monm",keys:{"wisp0":0,"wisp1":1,"wisp2":2,"wisp3":3,"wisp4":4}},
+  smtreant:{src:"recursos/1536ca7dd595.webp",cw:60,ch:68,atlas:"souls-mon",keys:{"treant0":0,"treant1":1,"treant2":2,"treant3":3,"treant4":4}},
+  smtreantm:{src:"recursos/e3721a99cf72.webp",cw:60,ch:68,atlas:"souls-monm",keys:{"treant0":0,"treant1":1,"treant2":2,"treant3":3,"treant4":4}},
+  smshroom:{src:"recursos/cedd2a326b3c.webp",cw:40,ch:44,atlas:"souls-mon",keys:{"shroom0":0,"shroom1":1,"shroom2":2,"shroom3":3,"shroom4":4}},
+  smshroomm:{src:"recursos/0776de1736f6.webp",cw:40,ch:44,atlas:"souls-monm",keys:{"shroom0":0,"shroom1":1,"shroom2":2,"shroom3":3,"shroom4":4}},
+  smwolf:{src:"recursos/41d6f594382f.webp",cw:60,ch:40,atlas:"souls-mon",keys:{"wolf0":0,"wolf1":1,"wolf2":2,"wolf3":3,"wolf4":4}},
+  smwolfm:{src:"recursos/70afd59960a4.webp",cw:60,ch:40,atlas:"souls-monm",keys:{"wolf0":0,"wolf1":1,"wolf2":2,"wolf3":3,"wolf4":4}},
+  smroot:{src:"recursos/e74592ebc03d.webp",cw:28,ch:48,atlas:"souls-mon",keys:{"rootT0":0,"rootT1":1}},
+  smrootm:{src:"recursos/3417a46a2e9e.webp",cw:28,ch:48,atlas:"souls-monm",keys:{"rootT0":0,"rootT1":1}},
+  sxpez:{src:"recursos/fdd3aec314a5.webp",cw:44,ch:32,atlas:"sea-mon",keys:{"pez0":0,"pez1":1,"pez2":2,"pez3":3,"pez4":4}},
+  sxpezm:{src:"recursos/29e46ec47801.webp",cw:44,ch:32,atlas:"sea-monm",keys:{"pez0":0,"pez1":1,"pez2":2,"pez3":3,"pez4":4}},
+  sxcangrejo:{src:"recursos/b58a195096c8.webp",cw:60,ch:44,atlas:"sea-mon",keys:{"cangrejo0":0,"cangrejo1":1,"cangrejo2":2,"cangrejo3":3,"cangrejo4":4}},
+  sxcangrejom:{src:"recursos/b7c93ce8d790.webp",cw:60,ch:44,atlas:"sea-monm",keys:{"cangrejo0":0,"cangrejo1":1,"cangrejo2":2,"cangrejo3":3,"cangrejo4":4}},
+  sxmedusa:{src:"recursos/19fb7025f729.webp",cw:44,ch:52,atlas:"sea-mon",keys:{"medusa0":0,"medusa1":1,"medusa2":2,"medusa3":3,"medusa4":4}},
+  sxmedusam:{src:"recursos/c3fe4e609941.webp",cw:44,ch:52,atlas:"sea-monm",keys:{"medusa0":0,"medusa1":1,"medusa2":2,"medusa3":3,"medusa4":4}},
+  sxahogado:{src:"recursos/6bf8e3f0d1b0.webp",cw:44,ch:60,atlas:"sea-mon",keys:{"ahogado0":0,"ahogado1":1,"ahogado2":2,"ahogado3":3,"ahogado4":4}},
+  sxahogadom:{src:"recursos/a649fa7f976c.webp",cw:44,ch:60,atlas:"sea-monm",keys:{"ahogado0":0,"ahogado1":1,"ahogado2":2,"ahogado3":3,"ahogado4":4}},
+  sxtent:{src:"recursos/3a4328004607.webp",cw:28,ch:60,atlas:"sea-mon",keys:{"tent0":0,"tent1":1}},
+  sxtentm:{src:"recursos/e132dcef149b.webp",cw:28,ch:60,atlas:"sea-monm",keys:{"tent0":0,"tent1":1}},
+  sxtha:{src:"recursos/645ab3c37111.webp",cw:160,ch:128,atlas:"sea-mon",keys:{"tha0":0,"tha1":1,"tha2":2,"tha3":3}},
+  sxtham:{src:"recursos/1a27cb21054b.webp",cw:160,ch:128,atlas:"sea-monm",keys:{"tha0":0,"tha1":1,"tha2":2,"tha3":3}},
   eryn:{src:"recursos/39880e08257f.webp",cw:152,ch:172,atlas:"souls-mon",keys:{"eryn0":0,"eryn1":1,"eryn2":2,"eryn3":3,"eryn4":4}},
   erynm:{src:"recursos/314604f4003c.webp",cw:152,ch:172,atlas:"souls-monm",keys:{"eryn0":0,"eryn1":1,"eryn2":2,"eryn3":3,"eryn4":4}},
   chronax:{src:"recursos/f2a4d77df378.webp",cw:120,ch:144,atlas:"cx-boss",keys:{"cx10":0,"cx11":1,"cx12":2,"cx13":3,"cx20":4,"cx21":5,"cx22":6,"cx23":7,"cx30":8,"cx31":9,"cx32":10,"cx33":11}}
@@ -14609,7 +14631,8 @@ wrap("createSkyTextures",(r,scene)=>nxeApply(scene,["arch"]));
 wrap("createAutumnTextures",(r,scene)=>nxeApply(scene,["scare","crow"]));
 wrap("makeScarecrow",e=>{NXE.done.scare&&grow(e,1.2)});
 wrap("createSnowTextures",(r,scene)=>nxeApply(scene,["acech"]));
-wrap("smReady",(r,scene)=>{(!NXE.done.eryn||!NXE.done.erynm)&&nxeApply(scene,["eryn","erynm"])});
+wrap("smReady",(r,scene)=>{const L=["eryn", "erynm", "smwisp", "smwispm", "smtreant", "smtreantm", "smshroom", "smshroomm", "smwolf", "smwolfm", "smroot", "smrootm"].filter(k=>!NXE.done[k]);L.length&&nxeApply(scene,L)});
+wrap("sxReady",(r,scene)=>{const L=["sxpez", "sxpezm", "sxcangrejo", "sxcangrejom", "sxmedusa", "sxmedusam", "sxahogado", "sxahogadom", "sxtent", "sxtentm", "sxtha", "sxtham"].filter(k=>!NXE.done[k]);L.length&&nxeApply(scene,L)});
 wrap("cxReady",(r,scene)=>{NXE.done.chronax||nxeApply(scene,["chronax"])});
 wrap("makeTpScorpion",e=>{nxeAnim(e),nxeFaceByFlip(e)});
 wrap("makeTpBeetle",e=>{nxeAnim(e),nxeFaceByFlip(e)});
