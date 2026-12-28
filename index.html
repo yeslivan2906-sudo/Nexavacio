@@ -14588,9 +14588,11 @@ function nxeFaceByFlip(e){e.setRotation=function(a){this.rotation=0;this.setFlip
 const wrap=(name,after)=>{const o=window[name];if(typeof o!=="function"||o.__nxe)return;const w=function(){const r=o.apply(this,arguments);try{after.apply(this,[r].concat([].slice.call(arguments)))}catch(err){console.warn("NXE",name,err)}return r};w.__nxe=!0;window[name]=w};
 wrap("createTempleEnemyTextures",(r,scene)=>nxeApply(scene,["scorp","beetle","cult","spec","beast"]));
 wrap("ecTrialTextures",(r,scene)=>nxeApply(scene,["shade"]));
+wrap("ecShade",e=>{NXE.done.shade&&grow(e,1.2)});
 wrap("makeTpScorpion",e=>{nxeAnim(e),nxeFaceByFlip(e)});
 wrap("makeTpBeetle",e=>{nxeAnim(e),nxeFaceByFlip(e)});
-wrap("makeTpSentinel",e=>nxeAnim(e));
+const grow=(e,k)=>{if(!e||!e.setScale)return;const b=(e.baseScale||1)*k;e.setScale(b),e.baseScale=b,e.barDy=Math.round((e.barDy||20)*k)};
+wrap("makeTpSentinel",e=>{nxeAnim(e),NXE.done.cult&&grow(e,1.25)});
 wrap("makeTpSpectre",e=>nxeAnim(e));
 wrap("makeTpBeast",e=>nxeAnim(e));
 })();
