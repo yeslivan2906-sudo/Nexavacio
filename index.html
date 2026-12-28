@@ -14565,7 +14565,14 @@ const NXE={
   cult:{src:"recursos/6f216da990db.webp",cw:32,ch:42,keys:{"tpe-cult-0":0,"tpe-cult-cast":2,"tpe-cult-i0":0,"tpe-cult-i1":1}},
   spec:{src:"recursos/bc1288e81d4e.webp",cw:30,ch:36,keys:{"tpe-spec-0":0,"tpe-spec-1":2,"tpe-spec-f0":0,"tpe-spec-f1":1,"tpe-spec-f2":2,"tpe-spec-f3":3}},
   beast:{src:"recursos/5a69b25ef757.webp",cw:56,ch:52,keys:{"tpe-beast-0":0,"tpe-beast-1":1,"tpe-beast-wind":2,"tpe-beast-slam":3}},
-  shade:{src:"recursos/cf155f3cf0ab.webp",cw:30,ch:40,keys:{"ec-shade-0":0,"ec-shade-1":1}}
+  shade:{src:"recursos/cf155f3cf0ab.webp",cw:30,ch:40,keys:{"ec-shade-0":0,"ec-shade-1":1}},
+  wisp:{src:"recursos/52b6d98e32d2.webp",cw:34,ch:40,keys:{"ude-wisp-0":0,"ude-wisp-1":1,"ude-wisp-2":2,"ude-wisp-atk":3}},
+  jailer:{src:"recursos/4af704ff0f9f.webp",cw:40,ch:48,keys:{"ude-skel-0":0,"ude-skel-1":1,"ude-skel-aim":2}},
+  moth:{src:"recursos/b08c53eaf5d6.webp",cw:46,ch:36,keys:{"ude-moth-0":0,"ude-moth-1":1,"ude-moth-atk":2}},
+  skel:{src:"recursos/76c80e733bf1.webp",cw:26,ch:32,keys:{"skel-0":0,"skel-1":1,"skel-atk":2,"skel-pile":3}},
+  wraith:{src:"recursos/1f3ab759b1c1.webp",cw:28,ch:32,keys:{"wraith-0":0,"wraith-1":1}},
+  queen:{src:"recursos/feecff4b75d0.webp",cw:64,ch:84,keys:{"uj-queen-0":0,"uj-queen-1":1,"uj-queen-2":2,"uj-queen-o0":3,"uj-queen-o1":4,"uj-queen-o2":5}},
+  arch:{src:"recursos/317f5c3716d9.webp",cw:96,ch:90,keys:{"sk-arch-0":0,"sk-arch-1":1,"sk-arch-down":2}}
  },
  cyc:{
   "tpe-scorp-0":[["tpe-scorp-w0","tpe-scorp-w1","tpe-scorp-w2","tpe-scorp-w3"],110],
@@ -14589,6 +14596,10 @@ const wrap=(name,after)=>{const o=window[name];if(typeof o!=="function"||o.__nxe
 wrap("createTempleEnemyTextures",(r,scene)=>nxeApply(scene,["scorp","beetle","cult","spec","beast"]));
 wrap("ecTrialTextures",(r,scene)=>nxeApply(scene,["shade"]));
 wrap("ecShade",e=>{NXE.done.shade&&grow(e,1.2)});
+wrap("createUnderEnemyTextures",(r,scene)=>nxeApply(scene,["wisp","jailer","moth"]));
+wrap("createCryptEnemyTextures",(r,scene)=>nxeApply(scene,["skel","wraith"]));
+wrap("createJudgmentTextures",(r,scene)=>nxeApply(scene,["queen"]));
+wrap("createSkyTextures",(r,scene)=>nxeApply(scene,["arch"]));
 wrap("makeTpScorpion",e=>{nxeAnim(e),nxeFaceByFlip(e)});
 wrap("makeTpBeetle",e=>{nxeAnim(e),nxeFaceByFlip(e)});
 const grow=(e,k)=>{if(!e||!e.setScale)return;const b=(e.baseScale||1)*k;e.setScale(b),e.baseScale=b,e.barDy=Math.round((e.barDy||20)*k)};
