@@ -14607,6 +14607,7 @@ wrap("createCryptEnemyTextures",(r,scene)=>nxeApply(scene,["skel","wraith"]));
 wrap("createJudgmentTextures",(r,scene)=>nxeApply(scene,["queen"]));
 wrap("createSkyTextures",(r,scene)=>nxeApply(scene,["arch"]));
 wrap("createAutumnTextures",(r,scene)=>nxeApply(scene,["scare","crow"]));
+wrap("makeScarecrow",e=>{NXE.done.scare&&grow(e,1.2)});
 wrap("createSnowTextures",(r,scene)=>nxeApply(scene,["acech"]));
 wrap("smReady",(r,scene)=>{(!NXE.done.eryn||!NXE.done.erynm)&&nxeApply(scene,["eryn","erynm"])});
 wrap("cxReady",(r,scene)=>{NXE.done.chronax||nxeApply(scene,["chronax"])});
