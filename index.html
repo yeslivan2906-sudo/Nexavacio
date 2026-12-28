@@ -14572,7 +14572,13 @@ const NXE={
   skel:{src:"recursos/76c80e733bf1.webp",cw:26,ch:32,keys:{"skel-0":0,"skel-1":1,"skel-atk":2,"skel-pile":3}},
   wraith:{src:"recursos/1f3ab759b1c1.webp",cw:28,ch:32,keys:{"wraith-0":0,"wraith-1":1}},
   queen:{src:"recursos/feecff4b75d0.webp",cw:64,ch:84,keys:{"uj-queen-0":0,"uj-queen-1":1,"uj-queen-2":2,"uj-queen-o0":3,"uj-queen-o1":4,"uj-queen-o2":5}},
-  arch:{src:"recursos/317f5c3716d9.webp",cw:96,ch:90,keys:{"sk-arch-0":0,"sk-arch-1":1,"sk-arch-down":2}}
+  arch:{src:"recursos/317f5c3716d9.webp",cw:96,ch:90,keys:{"sk-arch-0":0,"sk-arch-1":1,"sk-arch-down":2}},
+  scare:{src:"recursos/0dd7d6706fb2.webp",cw:36,ch:44,keys:{"scare-idle-0":0,"scare-idle-1":1,"scare-walk-0":2,"scare-walk-1":3,"scare-swing-0":4,"scare-swing-1":5}},
+  crow:{src:"recursos/fae482c18932.webp",cw:26,ch:20,keys:{"crow-perch":0,"crow-fly0":1,"crow-fly1":2}},
+  acech:{src:"recursos/9f65ce521243.webp",cw:40,ch:34,keys:{"acechador-mound":0,"acechador-warn":1,"acechador-up":2}},
+  eryn:{src:"recursos/39880e08257f.webp",cw:152,ch:172,atlas:"souls-mon",keys:{"eryn0":0,"eryn1":1,"eryn2":2,"eryn3":3,"eryn4":4}},
+  erynm:{src:"recursos/314604f4003c.webp",cw:152,ch:172,atlas:"souls-monm",keys:{"eryn0":0,"eryn1":1,"eryn2":2,"eryn3":3,"eryn4":4}},
+  chronax:{src:"recursos/f2a4d77df378.webp",cw:120,ch:144,atlas:"cx-boss",keys:{"cx10":0,"cx11":1,"cx12":2,"cx13":3,"cx20":4,"cx21":5,"cx22":6,"cx23":7,"cx30":8,"cx31":9,"cx32":10,"cx33":11}}
  },
  cyc:{
   "tpe-scorp-0":[["tpe-scorp-w0","tpe-scorp-w1","tpe-scorp-w2","tpe-scorp-w3"],110],
@@ -14588,7 +14594,7 @@ const NXE={
 window.NXE=NXE;
 for(const id in NXE.sheets){const S=NXE.sheets[id];if(S.src.indexOf("__")>=0)continue;const im=new Image();im.onload=()=>{S.ok=!0};im.src=S.src;NXE.imgs[id]=im}
 function nxeApply(scene,ids){const T=scene&&scene.textures;if(!T)return;for(const id of ids){const S=NXE.sheets[id],im=NXE.imgs[id];if(!S||!im||!S.ok||NXE.done[id])continue;
-  try{for(const k in S.keys){const f=S.keys[k];T.exists(k)&&T.remove(k);const ct=T.createCanvas(k,S.cw,S.ch);if(!ct)continue;const c=ct.getContext();c.imageSmoothingEnabled=!1;c.clearRect(0,0,S.cw,S.ch);c.drawImage(im,f*S.cw,0,S.cw,S.ch,0,0,S.cw,S.ch);ct.refresh()}NXE.done[id]=!0}catch(err){console.warn("NXE",id,err)}}}
+  try{if(S.atlas){const t=T.exists(S.atlas)&&T.get(S.atlas),c=t&&t.getContext&&t.getContext();if(!c)continue;c.imageSmoothingEnabled=!1;for(const k in S.keys){const fr=t.get(k);if(!fr||fr.name!==k)continue;c.clearRect(fr.cutX,fr.cutY,fr.cutWidth,fr.cutHeight);c.drawImage(im,S.keys[k]*S.cw,0,S.cw,S.ch,fr.cutX,fr.cutY,fr.cutWidth,fr.cutHeight)}t.refresh();NXE.done[id]=!0;continue}for(const k in S.keys){const f=S.keys[k];T.exists(k)&&T.remove(k);const ct=T.createCanvas(k,S.cw,S.ch);if(!ct)continue;const c=ct.getContext();c.imageSmoothingEnabled=!1;c.clearRect(0,0,S.cw,S.ch);c.drawImage(im,f*S.cw,0,S.cw,S.ch,0,0,S.cw,S.ch);ct.refresh()}NXE.done[id]=!0}catch(err){console.warn("NXE",id,err)}}}
 window.nxeApply=nxeApply;
 function nxeAnim(e){if(!e||e.__nxe)return e;e.__nxe=!0;const st=e.setTexture;e.setTexture=function(k,f){const c=NXE.cyc[k];if(c&&this.scene&&this.scene.textures.exists(c[0][0]))k=c[0][Math.floor(performance.now()/c[1]+(this.seed||0))%c[0].length];return st.call(this,k,f)};return e}
 function nxeFaceByFlip(e){e.setRotation=function(a){this.rotation=0;this.setFlipX(Math.cos(a)<0);return this};e.rotation=0;return e}
@@ -14600,6 +14606,10 @@ wrap("createUnderEnemyTextures",(r,scene)=>nxeApply(scene,["wisp","jailer","moth
 wrap("createCryptEnemyTextures",(r,scene)=>nxeApply(scene,["skel","wraith"]));
 wrap("createJudgmentTextures",(r,scene)=>nxeApply(scene,["queen"]));
 wrap("createSkyTextures",(r,scene)=>nxeApply(scene,["arch"]));
+wrap("createAutumnTextures",(r,scene)=>nxeApply(scene,["scare","crow"]));
+wrap("createSnowTextures",(r,scene)=>nxeApply(scene,["acech"]));
+wrap("smReady",(r,scene)=>{(!NXE.done.eryn||!NXE.done.erynm)&&nxeApply(scene,["eryn","erynm"])});
+wrap("cxReady",(r,scene)=>{NXE.done.chronax||nxeApply(scene,["chronax"])});
 wrap("makeTpScorpion",e=>{nxeAnim(e),nxeFaceByFlip(e)});
 wrap("makeTpBeetle",e=>{nxeAnim(e),nxeFaceByFlip(e)});
 const grow=(e,k)=>{if(!e||!e.setScale)return;const b=(e.baseScale||1)*k;e.setScale(b),e.baseScale=b,e.barDy=Math.round((e.barDy||20)*k)};
