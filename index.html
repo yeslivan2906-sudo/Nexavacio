@@ -3576,7 +3576,7 @@ if (typeof HP_ACH !== 'undefined' && !HP_ACH.some(a => a[0] === 'lab11')) HP_ACH
     ['lab12', '✦', 'El corazón del Vacío', 'Supera el Corazón del Vacío', p => p.done, 12, 'oro', { coins: 220 }]
 );
 LM_BOSS_LOOK.aerion = Object.assign({}, LM_BOSS_LOOK.centinela, { name: 'AERION, SEÑOR DE LA CIUDADELA', best: 'Aerion' });
-LM_BOSS_LOOK.nexavacio = Object.assign({}, LM_BOSS_LOOK.espectro, { name: 'NEXAVACÍO', best: 'Nexavacío', scale: 1.7 });
+LM_BOSS_LOOK.nexavacio = { name: 'NEXAVACÍO', best: 'Nexavacío', scale: 1.25, alias: { cie1: 'nexa_i', cie2: 'nexa_w0', cie3: 'nexa_w1', cieA: 'nexa_a', cieB: 'nexa_b' }, death: 'nexa_d' };
 
 // ---------- ayudas ----------
 function nxWater(list, seed) {
@@ -3898,7 +3898,7 @@ function contentVacio(scene, m, H, level) {
     // jefe final: Nexavacío
     {
         const [bx, by] = P(1020, 560), arena = { x0: X(765), y0: Y(455), x1: X(1275), y1: Y(775) };
-        const b = makeRootGuardian(scene, bx, by, hp * 14 + 60, arena, 'nexavacio', 'lost-mon-bx'); b.setTint(0xc8a0ff); b.baseTint = 0xc8a0ff;
+        const b = makeRootGuardian(scene, bx, by, hp * 14 + 60, arena, 'nexavacio', 'nx-c12');
         b.R.mirror = true; b.R.color = 0xb48cff; b.R.title = LM_BOSS_LOOK.nexavacio.name;
         b.customDeath = s => { NX_L.bossDead = true; typeof noteBoss === 'function' && noteBoss('nexavacio'); grantSkillPoint(s, 'Nexavacío'); questProgress(s, '¡Nexavacío se apaga! El Corazón del Vacío vuelve a latir en calma. El portal final está abierto.'); if (bossBar) bossBar.boss = null; EXG.portal && EXG.portal.setSealed(false); addItem(s, 'amulet_cristal', 1); return false; };
         NX_L.boss = b; NX_L.arena = arena;
@@ -6343,7 +6343,7 @@ function nxVaneTurn(scene, i) {
     MAP_CIELO.questTarget = text => { if (/Veletas/.test(text) && NX_L.vanes) return [NX_L.vanes[0].x, NX_L.vanes[0].y, 'Veletas']; return _qt ? _qt(text) : null; };
 }
 
-const NX_C12 = {"b64": "recursos/22569aaf50e7.webp", "frames": {"ent_w0": [0, 0, 96, 96], "ent_w1": [97, 0, 96, 96], "ent_w2": [194, 0, 96, 96], "ent_w3": [291, 0, 96, 96], "ent_w4": [388, 0, 96, 96], "ent_w5": [485, 0, 96, 96], "ent_w6": [582, 0, 96, 96], "ent_a": [679, 0, 96, 96], "ent_d": [776, 0, 96, 96], "ojo_w0": [873, 0, 96, 96], "ojo_w1": [0, 97, 96, 96], "ojo_w2": [97, 97, 96, 96], "ojo_w3": [194, 97, 96, 96], "ojo_w4": [291, 97, 96, 96], "ojo_w5": [388, 97, 96, 96], "ojo_w6": [485, 97, 96, 96], "ojo_a": [582, 97, 96, 96], "ojo_d": [679, 97, 96, 96], "murc_w0": [776, 97, 96, 96], "murc_w1": [873, 97, 96, 96], "murc_w2": [0, 194, 96, 96], "murc_w3": [97, 194, 96, 96], "murc_w4": [194, 194, 96, 96], "murc_w5": [291, 194, 96, 96], "murc_w6": [388, 194, 96, 96], "murc_a": [485, 194, 96, 96], "murc_d": [582, 194, 96, 96], "hueco_w0": [679, 194, 96, 96], "hueco_w1": [776, 194, 96, 96], "hueco_w2": [873, 194, 96, 96], "hueco_w3": [0, 291, 96, 96], "hueco_w4": [97, 291, 96, 96], "hueco_w5": [194, 291, 96, 96], "hueco_w6": [291, 291, 96, 96], "hueco_a": [388, 291, 96, 96], "hueco_d": [485, 291, 96, 96], "babosa_w0": [582, 291, 96, 96], "babosa_w1": [679, 291, 96, 96], "babosa_w2": [776, 291, 96, 96], "babosa_w3": [873, 291, 96, 96], "babosa_w4": [0, 388, 96, 96], "babosa_w5": [97, 388, 96, 96], "babosa_w6": [194, 388, 96, 96], "babosa_a": [291, 388, 96, 96], "babosa_d": [388, 388, 96, 96]}, "meta": {"ent": {"n": 7, "cw": 96, "ch": 96}, "ojo": {"n": 7, "cw": 96, "ch": 96}, "murc": {"n": 7, "cw": 96, "ch": 96}, "hueco": {"n": 7, "cw": 96, "ch": 96}, "babosa": {"n": 7, "cw": 96, "ch": 96}}};
+const NX_C12 = {"b64":"recursos/be6b297d333b.webp","frames":{"ent_w0":[0,0,96,96],"ent_w1":[97,0,96,96],"ent_w2":[194,0,96,96],"ent_w3":[291,0,96,96],"ent_w4":[388,0,96,96],"ent_w5":[485,0,96,96],"ent_w6":[582,0,96,96],"ent_a":[679,0,96,96],"ent_d":[776,0,96,96],"ojo_w0":[873,0,96,96],"ojo_w1":[0,97,96,96],"ojo_w2":[97,97,96,96],"ojo_w3":[194,97,96,96],"ojo_w4":[291,97,96,96],"ojo_w5":[388,97,96,96],"ojo_w6":[485,97,96,96],"ojo_a":[582,97,96,96],"ojo_d":[679,97,96,96],"murc_w0":[776,97,96,96],"murc_w1":[873,97,96,96],"murc_w2":[0,194,96,96],"murc_w3":[97,194,96,96],"murc_w4":[194,194,96,96],"murc_w5":[291,194,96,96],"murc_w6":[388,194,96,96],"murc_a":[485,194,96,96],"murc_d":[582,194,96,96],"hueco_w0":[679,194,96,96],"hueco_w1":[776,194,96,96],"hueco_w2":[873,194,96,96],"hueco_w3":[0,291,96,96],"hueco_w4":[97,291,96,96],"hueco_w5":[194,291,96,96],"hueco_w6":[291,291,96,96],"hueco_a":[388,291,96,96],"hueco_d":[485,291,96,96],"babosa_w0":[582,291,96,96],"babosa_w1":[679,291,96,96],"babosa_w2":[776,291,96,96],"babosa_w3":[873,291,96,96],"babosa_w4":[0,388,96,96],"babosa_w5":[97,388,96,96],"babosa_w6":[194,388,96,96],"babosa_a":[291,388,96,96],"babosa_d":[388,388,96,96],"nexa_i":[0,485,128,128],"nexa_w0":[128,485,128,128],"nexa_w1":[256,485,128,128],"nexa_a":[384,485,128,128],"nexa_b":[512,485,128,128],"nexa_d":[640,485,128,128]},"meta":{"ent":{"n":7,"cw":96,"ch":96},"ojo":{"n":7,"cw":96,"ch":96},"murc":{"n":7,"cw":96,"ch":96},"hueco":{"n":7,"cw":96,"ch":96},"babosa":{"n":7,"cw":96,"ch":96}}};
 // ======================================================================
 // Nexavacío · levels/void_heart.js  (v182)
 // LABERINTO 12 RENOVADO
@@ -13925,7 +13925,7 @@ try { const st = document.createElement('style'); st.textContent = 'body:has(#nx
         ryuko: { p: paintRyuko, w: 72, h: 84, scale: 1.25 },
         relojero: { p: paintAuto, w: 72, h: 84, scale: 1.3 },
         // prey: dibujo nuevo en el atlas del Circo (NX_C19)
-        nexavacio: { p: paintNexa, w: 84, h: 96, scale: 1.3 }
+        // nexavacio: dibujo nuevo en la hoja del Corazón del Vacío (NX_C12)
     };
     const FR = ['i', 'w0', 'w1', 'a', 'b', 'd'];
     function bossAtlas(scene) {
