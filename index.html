@@ -14552,5 +14552,48 @@ const config={type:Phaser.AUTO,width:NXV.W,height:NXV.H,backgroundColor:"#101820
 
 </script>
 
+<script>
+// ===== Nexavacío · arte nuevo de enemigos (hojas de ChatGPT) =====
+// Cada hoja es una fila de cuadros del mismo tamaño (cw x ch). "keys" pone cada cuadro con el nombre
+// de textura que ya usa el juego, así la IA de cada enemigo sigue igual. "cyc" anima más cuadros
+// donde antes había 2. Si una imagen no cargó, el enemigo se queda con su dibujo de antes.
+(function(){
+const NXE={
+ sheets:{
+  scorp:{src:"recursos/475e360cb455.webp",cw:40,ch:36,keys:{"tpe-scorp-0":0,"tpe-scorp-1":2,"tpe-scorp-atk":4,"tpe-scorp-hid":5,"tpe-scorp-w0":0,"tpe-scorp-w1":1,"tpe-scorp-w2":2,"tpe-scorp-w3":3}},
+  beetle:{src:"recursos/107986bb139b.webp",cw:44,ch:38,keys:{"tpe-beetle-0":0,"tpe-beetle-1":2,"tpe-beetle-w0":0,"tpe-beetle-w1":1,"tpe-beetle-w2":2,"tpe-beetle-w3":3}},
+  cult:{src:"recursos/6f216da990db.webp",cw:32,ch:42,keys:{"tpe-cult-0":0,"tpe-cult-cast":2,"tpe-cult-i0":0,"tpe-cult-i1":1}},
+  spec:{src:"recursos/bc1288e81d4e.webp",cw:30,ch:36,keys:{"tpe-spec-0":0,"tpe-spec-1":2,"tpe-spec-f0":0,"tpe-spec-f1":1,"tpe-spec-f2":2,"tpe-spec-f3":3}},
+  beast:{src:"recursos/5a69b25ef757.webp",cw:56,ch:52,keys:{"tpe-beast-0":0,"tpe-beast-1":1,"tpe-beast-wind":2,"tpe-beast-slam":3}},
+  shade:{src:"recursos/cf155f3cf0ab.webp",cw:30,ch:40,keys:{"ec-shade-0":0,"ec-shade-1":1}}
+ },
+ cyc:{
+  "tpe-scorp-0":[["tpe-scorp-w0","tpe-scorp-w1","tpe-scorp-w2","tpe-scorp-w3"],110],
+  "tpe-scorp-1":[["tpe-scorp-w0","tpe-scorp-w1","tpe-scorp-w2","tpe-scorp-w3"],110],
+  "tpe-beetle-0":[["tpe-beetle-w0","tpe-beetle-w1","tpe-beetle-w2","tpe-beetle-w3"],130],
+  "tpe-beetle-1":[["tpe-beetle-w0","tpe-beetle-w1","tpe-beetle-w2","tpe-beetle-w3"],130],
+  "tpe-spec-0":[["tpe-spec-f0","tpe-spec-f1","tpe-spec-f2","tpe-spec-f3"],170],
+  "tpe-spec-1":[["tpe-spec-f0","tpe-spec-f1","tpe-spec-f2","tpe-spec-f3"],170],
+  "tpe-cult-0":[["tpe-cult-i0","tpe-cult-i1"],420]
+ },
+ imgs:{},done:{}
+};
+window.NXE=NXE;
+for(const id in NXE.sheets){const S=NXE.sheets[id];if(S.src.indexOf("__")>=0)continue;const im=new Image();im.onload=()=>{S.ok=!0};im.src=S.src;NXE.imgs[id]=im}
+function nxeApply(scene,ids){const T=scene&&scene.textures;if(!T)return;for(const id of ids){const S=NXE.sheets[id],im=NXE.imgs[id];if(!S||!im||!S.ok||NXE.done[id])continue;
+  try{for(const k in S.keys){const f=S.keys[k];T.exists(k)&&T.remove(k);const ct=T.createCanvas(k,S.cw,S.ch);if(!ct)continue;const c=ct.getContext();c.imageSmoothingEnabled=!1;c.clearRect(0,0,S.cw,S.ch);c.drawImage(im,f*S.cw,0,S.cw,S.ch,0,0,S.cw,S.ch);ct.refresh()}NXE.done[id]=!0}catch(err){console.warn("NXE",id,err)}}}
+window.nxeApply=nxeApply;
+function nxeAnim(e){if(!e||e.__nxe)return e;e.__nxe=!0;const st=e.setTexture;e.setTexture=function(k,f){const c=NXE.cyc[k];if(c&&this.scene&&this.scene.textures.exists(c[0][0]))k=c[0][Math.floor(performance.now()/c[1]+(this.seed||0))%c[0].length];return st.call(this,k,f)};return e}
+function nxeFaceByFlip(e){e.setRotation=function(a){this.rotation=0;this.setFlipX(Math.cos(a)<0);return this};e.rotation=0;return e}
+const wrap=(name,after)=>{const o=window[name];if(typeof o!=="function"||o.__nxe)return;const w=function(){const r=o.apply(this,arguments);try{after.apply(this,[r].concat([].slice.call(arguments)))}catch(err){console.warn("NXE",name,err)}return r};w.__nxe=!0;window[name]=w};
+wrap("createTempleEnemyTextures",(r,scene)=>nxeApply(scene,["scorp","beetle","cult","spec","beast"]));
+wrap("ecTrialTextures",(r,scene)=>nxeApply(scene,["shade"]));
+wrap("makeTpScorpion",e=>{nxeAnim(e),nxeFaceByFlip(e)});
+wrap("makeTpBeetle",e=>{nxeAnim(e),nxeFaceByFlip(e)});
+wrap("makeTpSentinel",e=>nxeAnim(e));
+wrap("makeTpSpectre",e=>nxeAnim(e));
+wrap("makeTpBeast",e=>nxeAnim(e));
+})();
+</script>
 </body>
 </html>
