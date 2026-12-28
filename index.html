@@ -14631,6 +14631,9 @@ const NXE={
   rgbib:{src:"recursos/fb1fb10b3448.webp",cw:88,ch:112,atlas:"re-boss",keys:{"bib0":0,"bib1":1,"bib2":2,"bib3":3,"bib4":4}},
   rgcol:{src:"recursos/121e86b69bc4.webp",cw:128,ch:120,atlas:"re-boss",keys:{"col0":0,"col1":1,"col2":2,"col3":3,"col4":4}},
   rgarq:{src:"recursos/ebf9db1ce8ff.webp",cw:96,ch:104,atlas:"re-boss",keys:{"arq0":0,"arq1":1,"arq2":2,"arq3":3}},
+  king:{src:"recursos/b695c2ce8035.webp",cw:64,ch:84,keys:{"scare-0":0,"scare-1":1,"scare-2":2}},
+  lobo:{src:"recursos/706095cb9d6b.webp",cw:44,ch:30,keys:{"lobo-0":0,"lobo-1":1,"lobo-2":2,"lobo-3":3}},
+  espe:{src:"recursos/b14cbc2fe05d.webp",cw:36,ch:42,keys:{"espectro-0":0,"espectro-1":1,"espectro-atk0":2,"espectro-atk1":3}},
   eryn:{src:"recursos/39880e08257f.webp",cw:152,ch:172,atlas:"souls-mon",keys:{"eryn0":0,"eryn1":1,"eryn2":2,"eryn3":3,"eryn4":4}},
   erynm:{src:"recursos/314604f4003c.webp",cw:152,ch:172,atlas:"souls-monm",keys:{"eryn0":0,"eryn1":1,"eryn2":2,"eryn3":3,"eryn4":4}},
   chronax:{src:"recursos/f2a4d77df378.webp",cw:120,ch:144,atlas:"cx-boss",keys:{"cx10":0,"cx11":1,"cx12":2,"cx13":3,"cx20":4,"cx21":5,"cx22":6,"cx23":7,"cx30":8,"cx31":9,"cx32":10,"cx33":11}}
@@ -14663,7 +14666,8 @@ wrap("createJudgmentTextures",(r,scene)=>nxeApply(scene,["queen"]));
 wrap("createSkyTextures",(r,scene)=>nxeApply(scene,["arch"]));
 wrap("createAutumnTextures",(r,scene)=>nxeApply(scene,["scare","crow"]));
 wrap("makeScarecrow",e=>{NXE.done.scare&&grow(e,1.2)});
-wrap("createSnowTextures",(r,scene)=>nxeApply(scene,["acech"]));
+wrap("createSnowTextures",(r,scene)=>nxeApply(scene,["acech","lobo","espe"]));
+wrap("createKingScarecrowTextures",(r,scene)=>nxeApply(scene,["king"]));
 wrap("smReady",(r,scene)=>{const L=["eryn", "erynm", "smwisp", "smwispm", "smtreant", "smtreantm", "smshroom", "smshroomm", "smwolf", "smwolfm", "smroot", "smrootm"].filter(k=>!NXE.done[k]);L.length&&nxeApply(scene,L)});
 wrap("sxReady",(r,scene)=>{const L=["sxpez", "sxpezm", "sxcangrejo", "sxcangrejom", "sxmedusa", "sxmedusam", "sxahogado", "sxahogadom", "sxtent", "sxtentm", "sxtha", "sxtham"].filter(k=>!NXE.done[k]);L.length&&nxeApply(scene,L)});
 wrap("fxReady",(r,scene)=>{const L=["fxsalam", "fxsalamm", "fxgolem", "fxgolemm", "fxbat", "fxbatm", "fxenano", "fxenanom", "fxpipe", "fxpipem", "fxvul", "fxvulm"].filter(k=>!NXE.done[k]);L.length&&nxeApply(scene,L)});
