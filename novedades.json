@@ -1,12 +1,11 @@
 {
- "version": "v216",
- "titulo": "¡Las dimensiones cobran vida!",
+ "version": "v217",
+ "titulo": "¡Tus personajes suben de nivel!",
  "novedades": [
-  "🌀 Las dimensiones de los laberintos 15 al 19 tienen ambiente propio: almas en Xibalbá, agua con peces en el Cenote, brasas en el Templo del Sol, neblina y fuegos fatuos en la Casa de la Bruja y el Cementerio, burbujas en el Caldero y el Fondo del Mar, lluvia y relámpagos en el Ojo de la Tormenta, hojas que vuelan en los libros, confeti y globos en la feria y nieve en el Gran Final sobre Hielo.",
-  "🌊 Laberintos 1 al 8: ríos, lagos y canales con olas, espuma en la orilla y peces.",
-  "🍂 Ambiente nuevo: mariposas y hojas en el bosque, lluvia de hojas en otoño, nieve cayendo, arena con viento en el templo, almas que suben en el inframundo, destellos de cristal, fuegos fatuos y burbujas en la ciudad hundida.",
-  "⚔️ Golpes y muertes de enemigos con efectos de cada laberinto, y entrada de cine para los jefes.",
-  "🧍 Los enemigos y tu personaje ya no se meten uno encima del otro: se empujan y quedan uno al lado del otro. Los enemigos tampoco se amontonan entre ellos."
+  "⭐ Cada personaje tiene su propio nivel, del 1 al 20, y sube jugando con él.",
+  "💪 Al subir mejora sus dos puntos fuertes, y en los niveles 5, 10, 15 y 20 gana premios: escudo, daño, habilidades más baratas y un brillo de su color.",
+  "💎 Los personajes de pago suben más y empiezan en el nivel 5.",
+  "🟡 En la ficha de cada personaje puedes subirlo de nivel con monedas o con diamantes."
  ],
  "prueba": {
   "activa": false,
