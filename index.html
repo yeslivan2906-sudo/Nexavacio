@@ -14778,33 +14778,51 @@ W("renderEquipTab",o=>function(scene,U){const r=o.apply(this,arguments);try{cons
   U.text(244,59,(d?d.name:id)+" Nv "+e.lv+(isPaid(id)?" 💎":""),9,d?d.color:"#fff").setOrigin(1,0);
   U.rect(150,74,94,4,1709608,1,[1,3814226]);typeof invRoot!=="undefined"&&invRoot&&invRoot.list.forEach(o=>{o.type==="Text"&&/^Nivel \d/.test(o.text)&&o.setText(o.text.replace(/^Nivel /,"Nivel general "))});U.rect(151,75,92*(e.lv>=MAXL?1:Math.min(1,e.xp/xpNeed(e.lv))),2,Phaser.Display.Color.HexStringToColor(d?d.color:"#ffffff").color);
   }catch(err){}return r});
-/* comprar niveles en la ficha del personaje */
-function buyButtons(scene,Wn,C,id,e){const S=Wn.save,g=scene.add.graphics();C.add(g);const cc=COST_COIN(e.lv),cg=COST_GEM,now=scene.time.now,conf=Wn.nxclConfirm&&Wn.nxclConfirm.id===id&&Wn.nxclConfirm.until>now?Wn.nxclConfirm.kind:null;
-  const mk=(x,kind,label,canPay,col)=>{const w=118,h=24,y=446,sure=conf===kind;g.fillStyle(sure?11020858:canPay?col:3815504,1).fillRoundedRect(x,y,w,h,6);g.lineStyle(2,sure?16747162:canPay?16777215:6969936,canPay||sure?.9:.6).strokeRoundedRect(x,y,w,h,6);
+/* comprar niveles (ficha de personaje y tienda) */
+function lvButtons(scene,C,ctx,id,e,x0,y,wAll,h){const S=ctx.S,g=scene.add.graphics();C.add(g);const cc=COST_COIN(e.lv),cg=COST_GEM,now=scene.time.now,cf=ctx.hold.nxclConfirm,conf=cf&&cf.id===id&&cf.until>now?cf.kind:null,gap=8,w=(wAll-gap)/2;
+  const mk=(x,kind,label,canPay,col)=>{const sure=conf===kind;g.fillStyle(sure?11020858:canPay?col:3815504,1).fillRoundedRect(x,y,w,h,6);g.lineStyle(2,sure?16747162:canPay?16777215:6969936,canPay||sure?.9:.6).strokeRoundedRect(x,y,w,h,6);
     C.add(scene.add.text(x+w/2,y+h/2,sure?"¿SEGURO?":label,{fontFamily:"monospace",fontSize:"11px",color:canPay||sure?"#ffffff":"#8f86a8",fontStyle:"bold"}).setOrigin(.5));
-    {const z=scene.add.zone(x+w/2,y+h/2,w,h).setInteractive({useHandCursor:!0});z.on("pointerdown",()=>buyLevel(scene,Wn,id,kind));C.add(z)}};
-  C.add(scene.add.text(705,444,"SUBIR A NIVEL "+(e.lv+1),{fontFamily:"monospace",fontSize:"8px",color:"#ffe9b0"}).setOrigin(.5,1));
-  mk(520,"coins","⬆ 🟡 "+(typeof homeFmt==="function"?homeFmt(cc):cc),(S.coins||0)>=cc,9062932);
-  mk(646,"gems","⬆ 💎 "+cg,(S.gems||0)>=cg,4856488)}
-function buyLevel(scene,Wn,id,kind){const S=Wn.save,sv=saveLv(S),e=entry(id,sv),T=scene.title,d=CHARACTERS[id],say=(t,c)=>{const m=Wn.msg;m&&m.active?(m.setText(t).setColor(c||"#ffe9b0").setY(486).setWordWrapWidth&&m.setWordWrapWidth(560)):typeof homeSay==="function"&&homeSay(scene,t,c)};
-  if(e.lv>=MAXL){say(d.name+" ya está en el nivel máximo.","#ffe9b0");return}
+    const z=scene.add.zone(x+w/2,y+h/2,w,h).setInteractive({useHandCursor:!0});z.on("pointerdown",()=>buyLevel(scene,ctx,id,kind));C.add(z)};
+  mk(x0,"coins","⬆ 🟡 "+(typeof homeFmt==="function"?homeFmt(cc):cc),(S.coins||0)>=cc,9062932);
+  mk(x0+w+gap,"gems","⬆ 💎 "+cg,(S.gems||0)>=cg,4856488)}
+function buyLevel(scene,ctx,id,kind){const S=ctx.S,sv=saveLv(S),e=entry(id,sv),T=scene.title,d=CHARACTERS[id];
+  if(e.lv>=MAXL){ctx.say(d.name+" ya está en el nivel máximo.","#ffe9b0");return}
   const cost=kind==="gems"?COST_GEM:COST_COIN(e.lv),have=kind==="gems"?S.gems||0:S.coins||0;
-  if(have<cost){say("Te faltan "+(cost-have)+(kind==="gems"?" diamantes 💎.":" monedas 🟡."),"#ff9a8a");return}
-  const now=scene.time.now;if(!(Wn.nxclConfirm&&Wn.nxclConfirm.id===id&&Wn.nxclConfirm.kind===kind&&Wn.nxclConfirm.until>now)){Wn.nxclConfirm={id,kind,until:now+2500};renderCharWindow(scene);return}
-  Wn.nxclConfirm=null;kind==="gems"?S.gems=have-cost:S.coins=have-cost;const lv0=e.lv;e.lv++;e.lv>=MAXL&&(e.xp=0);S.charLv=sv;
+  if(have<cost){ctx.say("Te faltan "+(cost-have)+(kind==="gems"?" diamantes 💎.":" monedas 🟡."),"#ff9a8a");return}
+  const now=scene.time.now,cf=ctx.hold.nxclConfirm;if(!(cf&&cf.id===id&&cf.kind===kind&&cf.until>now)){ctx.hold.nxclConfirm={id,kind,until:now+2500};ctx.rerender();return}
+  ctx.hold.nxclConfirm=null;kind==="gems"?S.gems=have-cost:S.coins=have-cost;const lv0=e.lv;e.lv++;e.lv>=MAXL&&(e.xp=0);S.charLv=sv;
   try{typeof hpSave==="function"?hpSave(S):(localStorage.setItem(SAVE_KEY,JSON.stringify(S)),typeof cloudQueue==="function"&&cloudQueue())}catch(err){}
   window.charLv=JSON.parse(JSON.stringify(sv));
   try{typeof coinCount!=="undefined"&&(coinCount=S.coins||0);typeof gemCount!=="undefined"&&(gemCount=S.gems||0)}catch(err){}
-  try{T.coinT&&T.coinT.setText(typeof homeFmt==="function"?homeFmt(S.coins||0):""+(S.coins||0));T.gemT&&T.gemT.setText(""+(S.gems||0))}catch(err){}
-  typeof sfx==="function"&&sfx("levelup");renderCharWindow(scene);
-  say("¡"+d.name+" sube a nivel "+e.lv+"! "+bonusText(id,lv0,e.lv),"#9fe8a0")}
-W("closeCharWindow",o=>function(scene){const Wn=scene&&scene.title&&scene.title.chw,off=Wn&&Wn.nxclOff;const r=o.apply(this,arguments);try{off&&off.forEach(z=>{z.input&&(z.input.enabled=!0)})}catch(err){}return r});
+  try{if(T&&T.save&&T.save!==S){T.save.coins=S.coins;T.save.gems=S.gems;T.save.charLv=JSON.parse(JSON.stringify(sv))}}catch(err){}
+  try{T.coinT&&T.coinT.setText(typeof homeFmt==="function"?homeFmt(S.coins||0):""+(S.coins||0));T.gemT&&T.gemT.setText(""+(S.gems||0));T.gemText&&T.gemText.setText("💎 "+(S.gems||0))}catch(err){}
+  typeof sfx==="function"&&sfx("levelup");ctx.rerender();
+  ctx.say("¡"+d.name+" sube a nivel "+e.lv+"! "+bonusText(id,lv0,e.lv),"#9fe8a0")}
+function buyButtons(scene,Wn,C,id,e){
+  C.add(scene.add.text(705,444,"SUBIR A NIVEL "+(e.lv+1),{fontFamily:"monospace",fontSize:"8px",color:"#ffe9b0"}).setOrigin(.5,1));
+  lvButtons(scene,C,{S:Wn.save,hold:Wn,rerender:()=>renderCharWindow(scene),say:(t,c)=>{const m=Wn.msg;m&&m.active?(m.setText(t).setColor(c||"#ffe9b0").setY(486),m.setWordWrapWidth&&m.setWordWrapWidth(560)):typeof homeSay==="function"&&homeSay(scene,t,c)}},id,e,520,446,244,24)}
+const offZones=(T,H)=>{try{if(!H.nxclOff){H.nxclOff=[];(T.items||[]).forEach(it=>{const z=it&&it.z;z&&z.input&&z.input.enabled&&(z.input.enabled=!1,H.nxclOff.push(z))})}}catch(err){}};
+const onZones=H=>{try{H&&H.nxclOff&&H.nxclOff.forEach(z=>{z.input&&(z.input.enabled=!0)});H&&(H.nxclOff=null)}catch(err){}};
+/* tienda: nivel y botones en las cartas de personajes que ya tienes */
+W("renderStore",o=>function(scene){const r=o.apply(this,arguments);try{const T=scene.title,Wt=T&&T.tw;
+  if(!Wt||!Wt.root||!(typeof STORE_TABS!=="undefined"&&STORE_TABS[Wt.tab]&&STORE_TABS[Wt.tab][0]==="personajes"))return r;
+  const S=Wt.save;if(!S)return r;offZones(T,Wt);const sv=saveLv(S),list=(typeof STORE_CHARS!=="undefined"?STORE_CHARS:[]).slice(),n=list.length;if(!n)return r;
+  const cw=Math.min(248,(752-(n-1)*12)/n),x0=400-(n*cw+(n-1)*12)/2,y=106,h=368,C=Wt.root;
+  list.forEach((id,i)=>{if(!(S.unlocked||[]).includes(id))return;const e=entry(id,sv),x=x0+i*(cw+12),cx=x+cw/2;
+    C.add(scene.add.text(x+12,y+30,"Nv "+e.lv+(e.lv>=MAXL?" MÁX":""),{fontFamily:"monospace",fontSize:"12px",color:"#ffe9b0",stroke:"#07050f",strokeThickness:4,fontStyle:"bold"}));
+    const by=y+h-76,bw=cw-28;
+    if(e.lv<MAXL){const cover=scene.add.graphics();cover.fillStyle(1314858,1).fillRoundedRect(x+12,by-2,bw+4,44,8);C.add(cover);
+      C.add(scene.add.text(cx,by-4,"SUBIR A NIVEL "+(e.lv+1),{fontFamily:"monospace",fontSize:"9px",color:"#ffe9b0",stroke:"#07050f",strokeThickness:3}).setOrigin(.5,1));
+      lvButtons(scene,C,{S,hold:Wt,rerender:()=>renderStore(scene),say:(t,c)=>typeof twSay==="function"&&twSay(scene,t,c)},id,e,x+14,by+4,bw,32)}
+  })}catch(err){console.warn("NXCL",err)}return r});
+W("twClose",o=>function(scene){const H=scene&&scene.title&&scene.title.tw;const r=o.apply(this,arguments);onZones(H);return r});
+W("closeCharWindow",o=>function(scene){const Wn=scene&&scene.title&&scene.title.chw;const r=o.apply(this,arguments);onZones(Wn);return r});
 /* pantalla de personajes del menú */
 W("renderCharWindow",o=>function(scene){const T=scene.title,Wn=T&&T.chw;if(!Wn)return o.apply(this,arguments);
   const sv=Wn.save?saveLv(Wn.save):charLv,lvOf=id=>Wn.unlocked&&Wn.unlocked.has(id)?entry(id,sv).lv:startLv(id),list=Wn.list||[];
   const saved={};list.forEach(id=>{const d=CHARACTERS[id];if(!d||!d.mods)return;saved[id]=d.mods;const b=nxclBonus(id,lvOf(id)),m=Object.assign({},d.mods);["shield","dmg","speed","def","energy","crit"].forEach(k=>{b[k]&&(m[k]=(m[k]||0)+b[k])});d.mods=m});
   let r;try{r=o.apply(this,arguments)}finally{Object.keys(saved).forEach(id=>{CHARACTERS[id].mods=saved[id]})}
-  try{if(!Wn.nxclOff){Wn.nxclOff=[];(T.items||[]).forEach(it=>{const z=it&&it.z;z&&z.input&&z.input.enabled&&(z.input.enabled=!1,Wn.nxclOff.push(z))})}}catch(err){}
+  offZones(T,Wn);
   try{const C=Wn.root,step=Math.min(124,780/Math.max(1,list.length)),x0=400-list.length*step/2+4;
     list.forEach((id,i)=>{if(!Wn.unlocked.has(id))return;const x=x0+i*step,w=step-8;C.add(scene.add.text(x+w-4,172,"Nv "+lvOf(id),{fontFamily:"monospace",fontSize:"9px",color:"#ffe9b0",stroke:"#07050f",strokeThickness:3}).setOrigin(1,0))});
     const id=list[Wn.sel];if(id){const e=Wn.unlocked.has(id)?entry(id,sv):{lv:startLv(id),xp:0},d=CHARACTERS[id];
