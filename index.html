@@ -14711,5 +14711,84 @@ wrap("makeTpSpectre",e=>nxeAnim(e));
 wrap("makeTpBeast",e=>nxeAnim(e));
 })();
 </script>
+<script>
+/* NXCL: cada personaje tiene su propio nivel (1-20) y sube sus estadísticas. Los de pago suben más y empiezan en nivel 5. */
+(function(){
+const MAXL=20;
+const RATE={speed:1,crit:.5,def:1/3,range:.5,energy:2,regen:.25,knock:2};
+const NAMES={speed:"velocidad",crit:"crítico",def:"defensa",range:"alcance",energy:"energía",regen:"regeneración",knock:"empuje"};
+const GROW={zarek:["range","def"],nyx:["crit","speed"],fenrir:["crit","def"],selyth:["energy","regen"],kael:["speed","crit"],r7:["def","knock"],darian:["def","range"],kira:["speed","crit"],bronn:["def","knock"],nyra:["crit","speed"],astra:["range","energy"],elyon:["energy","regen"],lysara:["energy","regen"],vex:["crit","speed"],raptor:["crit","def"],sylvi:["regen","energy"],umbra:["crit","speed"],ignis:["energy","crit"]};
+const isPaid=id=>!!(typeof CHARACTERS!=="undefined"&&CHARACTERS[id]&&CHARACTERS[id].paid);
+const startLv=id=>isPaid(id)?5:1;
+window.charLv=window.charLv||{};
+const xpNeed=lv=>typeof xpToNext==="function"?xpToNext(lv):30+(lv-1)*30;
+function entry(id,store){store=store||charLv;if(!store[id])store[id]={lv:startLv(id),xp:0};return store[id]}
+window.nxclBonus=function(id,lv){
+  const n=Math.max(0,Math.min(MAXL,lv||1)-1),k=isPaid(id)?1.5:1,b={hp:0,shield:0,dmg:0,speed:0,def:0,energy:0,regen:0,crit:0,range:0,knock:0,cost:0,aura:!1};
+  (GROW[id]||["crit","def"]).forEach(st=>{b[st]+=Math.floor(n*RATE[st]*k)});
+  if(lv>=5)b.shield+=1;if(lv>=10)b.dmg+=1;if(lv>=15)b.cost-=15;if(lv>=20){b.dmg+=1;b.shield+=1;b.aura=!0}
+  return b};
+function bonusText(id,a,b){const A=nxclBonus(id,a),B=nxclBonus(id,b),out=[];
+  ["speed","crit","def","range","energy","regen","knock"].forEach(k=>{const d=B[k]-A[k];d>0&&out.push("+"+d+" "+NAMES[k])});
+  B.shield>A.shield&&out.push("+"+(B.shield-A.shield)+" escudo");B.dmg>A.dmg&&out.push("+"+(B.dmg-A.dmg)+" daño");
+  B.cost<A.cost&&out.push("habilidades gastan 15% menos energía");B.aura&&!A.aura&&out.push("¡brillo de su color!");
+  return out.join(" · ")}
+window.nxclLevel=id=>entry(id).lv;
+const withMods=(id,lv,fn)=>{const d=CHARACTERS[id];if(!d||!d.mods)return fn();const m0=d.mods,b=nxclBonus(id,lv),m=Object.assign({},m0);
+  ["hp","shield","dmg","speed","def","energy","regen","crit","range","knock"].forEach(k=>{b[k]&&(m[k]=(m[k]||0)+b[k])});
+  d.mods=m;try{return fn()}finally{d.mods=m0}};
+const W=(name,mk)=>{const o=window[name];if(typeof o!=="function"||o.__nxcl)return;const w=mk(o);w.__nxcl=!0;window[name]=w};
+/* estadísticas en el juego */
+W("computeStats",o=>function(eq){const id=typeof currentChar!=="undefined"?currentChar:"zarek",lv=entry(id).lv;
+  const s=withMods(id,lv,()=>o.apply(this,arguments)),b=nxclBonus(id,lv);b.cost&&(s.cost=Math.max(-70,(s.cost||0)+b.cost));return s});
+/* experiencia: el personaje que juegas la recibe toda */
+W("gainXP",o=>function(scene,amount){const id=typeof currentChar!=="undefined"?currentChar:"zarek",e=entry(id),lv0=e.lv,pl0=typeof playerLevel!=="undefined"?playerLevel:0;
+  if(e.lv<MAXL&&amount>0){e.xp+=amount;while(e.lv<MAXL&&e.xp>=xpNeed(e.lv)){e.xp-=xpNeed(e.lv);e.lv++}e.lv>=MAXL&&(e.xp=0)}
+  const r=o.apply(this,arguments);
+  if(e.lv!==lv0){try{typeof recalcStats==="function"&&recalcStats(scene);const nm=CHARACTERS[id]?CHARACTERS[id].name:id,msg="¡"+nm+" sube a nivel "+e.lv+(e.lv>=MAXL?" (máximo)":"")+"! "+bonusText(id,lv0,e.lv),
+    go=()=>{if(!scene||!scene.sys||!scene.sys.isActive())return;const mt=typeof messageText!=="undefined"?messageText:null;if(playerLevel!==pl0&&mt&&mt.active&&mt.setText)mt.setText(mt.text+"\n"+msg);else typeof showMessage==="function"&&showMessage(scene,msg);
+      if(typeof player!=="undefined"&&player&&player.active){const t=scene.add.text(player.x,player.y-50,nm.toUpperCase()+" NV "+e.lv,{fontFamily:"monospace",fontSize:"13px",color:"#9fe8ff",stroke:"#07050f",strokeThickness:4}).setOrigin(.5).setDepth(1500);scene.tweens.add({targets:t,y:t.y-24,alpha:0,duration:1600,onComplete:()=>t.destroy()})}};
+    scene&&scene.time&&go();typeof writeSave==="function"&&writeSave()}catch(err){console.warn("NXCL",err)}}
+  return r});
+/* guardado */
+W("collectSave",o=>function(){const s=o.apply(this,arguments);s.charLv=JSON.parse(JSON.stringify(charLv));return s});
+W("applySave",o=>function(s){if(s){const fresh={};if(s.charLv&&typeof s.charLv==="object")Object.keys(s.charLv).forEach(k=>{const v=s.charLv[k];v&&(fresh[k]={lv:Math.max(1,Math.min(MAXL,v.lv|0||1)),xp:Math.max(0,v.xp|0)})});
+    else{const half=Math.floor((s.playerLevel||1)/2);(s.unlocked||["zarek"]).forEach(k=>{fresh[k]={lv:Math.max(startLv(k),half,1),xp:0}})}
+    window.charLv=fresh}
+  return o.apply(this,arguments)});
+W("unlockChar",o=>function(scene,id){const had=typeof unlockedChars!=="undefined"&&unlockedChars.has(id);const r=o.apply(this,arguments);had||entry(id);return r});
+/* cada cuadro: nivel del personaje en el HUD y brillo en nivel 20 */
+function hook(scene){if(!scene||!scene.events||scene.__nxclHook)return;scene.__nxclHook=!0;let aura=null,auraId=null;
+  const fn=()=>{try{const id=currentChar,e=entry(id);
+    if(typeof abilityHud!=="undefined"&&abilityHud&&abilityHud.name&&abilityHud.name.active){const t=abilityHud.name.text||"",n=t.replace(/Nv \d+/,"Nv "+e.lv);n!==t&&abilityHud.name.setText(n)}
+    const on=e.lv>=MAXL&&typeof player!=="undefined"&&player&&player.active;
+    if(aura&&(!on||auraId!==id)){aura.forEach(o=>o.destroy());aura=null}
+    if(on&&!aura){const col=Phaser.Display.Color.HexStringToColor(CHARACTERS[id].color||"#ffffff").color;auraId=id;
+      aura=[scene.add.ellipse(0,0,64,22,col,.5).setStrokeStyle(2,col,.9),scene.add.ellipse(0,0,38,12,0xffffff,.35)]}
+    if(aura){const k=Math.sin(scene.time.now/240);aura[0].setPosition(player.x,player.y+14).setDepth((player.depth||10)-.5).setAlpha(.45+.2*k).setScale(1+.08*k);
+      aura[1].setPosition(player.x,player.y+14).setDepth((player.depth||10)-.4).setAlpha(.3+.15*k)}
+  }catch(err){}};
+  scene.events.on("postupdate",fn);scene.events.once("shutdown",()=>{scene.events.off("postupdate",fn);aura&&aura.forEach(o=>o.destroy());aura=null;scene.__nxclHook=!1});window.__nxclAura=!0}
+W("recalcStats",o=>function(scene){const r=o.apply(this,arguments);try{scene&&scene.add&&typeof player!=="undefined"&&player&&hook(scene)}catch(err){}return r});
+/* inventario: nivel del personaje */
+W("renderEquipTab",o=>function(scene,U){const r=o.apply(this,arguments);try{const id=currentChar,e=entry(id),d=CHARACTERS[id];
+  U.text(244,59,(d?d.name:id)+" Nv "+e.lv+(isPaid(id)?" 💎":""),9,d?d.color:"#fff").setOrigin(1,0);
+  U.rect(150,74,94,4,1709608,1,[1,3814226]);typeof invRoot!=="undefined"&&invRoot&&invRoot.list.forEach(o=>{o.type==="Text"&&/^Nivel \d/.test(o.text)&&o.setText(o.text.replace(/^Nivel /,"Nivel general "))});U.rect(151,75,92*(e.lv>=MAXL?1:Math.min(1,e.xp/xpNeed(e.lv))),2,Phaser.Display.Color.HexStringToColor(d?d.color:"#ffffff").color);
+  }catch(err){}return r});
+/* pantalla de personajes del menú */
+W("renderCharWindow",o=>function(scene){const T=scene.title,Wn=T&&T.chw;if(!Wn)return o.apply(this,arguments);
+  const sv=Wn.save&&Wn.save.charLv?Wn.save.charLv:charLv,lvOf=id=>Wn.unlocked&&Wn.unlocked.has(id)?entry(id,sv).lv:startLv(id),list=Wn.list||[];
+  const saved={};list.forEach(id=>{const d=CHARACTERS[id];if(!d||!d.mods)return;saved[id]=d.mods;const b=nxclBonus(id,lvOf(id)),m=Object.assign({},d.mods);["shield","dmg","speed","def","energy","crit"].forEach(k=>{b[k]&&(m[k]=(m[k]||0)+b[k])});d.mods=m});
+  let r;try{r=o.apply(this,arguments)}finally{Object.keys(saved).forEach(id=>{CHARACTERS[id].mods=saved[id]})}
+  try{const C=Wn.root,step=Math.min(124,780/Math.max(1,list.length)),x0=400-list.length*step/2+4;
+    list.forEach((id,i)=>{if(!Wn.unlocked.has(id))return;const x=x0+i*step,w=step-8;C.add(scene.add.text(x+w-4,172,"Nv "+lvOf(id),{fontFamily:"monospace",fontSize:"9px",color:"#ffe9b0",stroke:"#07050f",strokeThickness:3}).setOrigin(1,0))});
+    const id=list[Wn.sel];if(id){const e=Wn.unlocked.has(id)?entry(id,sv):{lv:startLv(id),xp:0},d=CHARACTERS[id];
+      const txt=Wn.unlocked.has(id)?"NIVEL "+e.lv+(e.lv>=MAXL?" · MÁX":" · "+e.xp+"/"+xpNeed(e.lv)):(isPaid(id)?"Empieza en nivel 5":"Empieza en nivel 1");
+      C.add(scene.add.text(116,438,txt,{fontFamily:"monospace",fontSize:"9px",color:"#ffe9b0",stroke:"#07050f",strokeThickness:3}).setOrigin(.5,0));
+      const g=(GROW[id]||["crit","def"]).map(k=>NAMES[k]).join(" y ");
+      C.add(scene.add.text(116,450,"Sube "+g+(isPaid(id)?" (x1,5)":""),{fontFamily:"monospace",fontSize:"8px",color:"#9fe8a0",stroke:"#07050f",strokeThickness:2}).setOrigin(.5,0))}
+  }catch(err){console.warn("NXCL",err)}return r});
+})();
+</script>
 </body>
 </html>
