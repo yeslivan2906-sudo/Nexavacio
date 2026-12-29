@@ -1,11 +1,11 @@
 {
- "version": "v217",
+ "version": "v218",
  "titulo": "¡Tus personajes suben de nivel!",
  "novedades": [
   "⭐ Cada personaje tiene su propio nivel, del 1 al 20, y sube jugando con él.",
   "💪 Al subir mejora sus dos puntos fuertes, y en los niveles 5, 10, 15 y 20 gana premios: escudo, daño, habilidades más baratas y un brillo de su color.",
   "💎 Los personajes de pago suben más y empiezan en el nivel 5.",
-  "🟡 En la ficha de cada personaje puedes subirlo de nivel con monedas o con diamantes."
+  "🟡 En la TIENDA y en la ficha de cada personaje puedes subirlo de nivel con monedas o con diamantes."
  ],
  "prueba": {
   "activa": false,
