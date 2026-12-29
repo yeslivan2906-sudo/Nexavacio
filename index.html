@@ -6851,6 +6851,30 @@ Object.assign(LM_KINDS, {
 });
 LM_BOSS_LOOK.relojero = Object.assign({}, LM_BOSS_LOOK.centinela, { name: 'EL GRAN AUTÓMATA', best: 'El Gran Autómata', scale: 1.7 });
 
+// ---------- Ciudad de Relojes: dibujos nuevos (hoja propia nx-c14) ----------
+const NX_C14 = {"b64":"recursos/83f555f29562.webp","frames":{"aut_w0":[0,0,96,96],"aut_w1":[96,0,96,96],"aut_w2":[192,0,96,96],"aut_w3":[288,0,96,96],"aut_w4":[0,0,96,96],"aut_w5":[96,0,96,96],"aut_w6":[192,0,96,96],"aut_a":[384,0,96,96],"aut_d":[480,0,96,96],"ara_w0":[0,96,96,96],"ara_w1":[96,96,96,96],"ara_w2":[192,96,96,96],"ara_w3":[288,96,96,96],"ara_w4":[0,96,96,96],"ara_w5":[96,96,96,96],"ara_w6":[192,96,96,96],"ara_a":[384,96,96,96],"ara_d":[480,96,96,96],"buho_w0":[0,192,96,96],"buho_w1":[96,192,96,96],"buho_w2":[192,192,96,96],"buho_w3":[288,192,96,96],"buho_w4":[0,192,96,96],"buho_w5":[96,192,96,96],"buho_w6":[192,192,96,96],"buho_a":[384,192,96,96],"buho_d":[480,192,96,96],"tet_w0":[0,288,96,96],"tet_w1":[96,288,96,96],"tet_w2":[192,288,96,96],"tet_w3":[288,288,96,96],"tet_w4":[0,288,96,96],"tet_w5":[96,288,96,96],"tet_w6":[192,288,96,96],"tet_a":[384,288,96,96],"tet_d":[480,288,96,96],"grd_w0":[0,384,96,96],"grd_w1":[96,384,96,96],"grd_w2":[192,384,96,96],"grd_w3":[288,384,96,96],"grd_w4":[0,384,96,96],"grd_w5":[96,384,96,96],"grd_w6":[192,384,96,96],"grd_a":[384,384,96,96],"grd_d":[480,384,96,96],"rel_i":[0,480,128,128],"rel_w0":[128,480,128,128],"rel_w1":[256,480,128,128],"rel_a":[384,480,128,128],"rel_b":[512,480,128,128],"rel_d":[640,480,128,128]}};
+const NX_C14_IMG = new Image(); NX_C14_IMG.src = NX_C14.b64;
+function nxC14Atlas(scene) {
+    const T = scene.textures; if (T.exists('nx-c14')) return true;
+    if (!NX_C14_IMG.complete || !NX_C14_IMG.naturalWidth) return false;
+    T.addImage('nx-c14', NX_C14_IMG); const t = T.get('nx-c14');
+    Object.entries(NX_C14.frames).forEach(([k, [x, y, w, h]]) => t.add(k, 0, x, y, w, h)); return true;
+}
+{
+    const fr = n => [0, 1, 2, 3, 4, 5, 6].map(i => n + '_w' + i); const base = { tex: 'nx-c14' };
+    Object.assign(LM_KINDS, {
+        automata14: Object.assign({}, LM_KINDS.automata14, { f: fr('aut'), atk: 'aut_a', death: 'aut_d', scale: 0.95 }, base),
+        arana14: Object.assign({}, LM_KINDS.arana14, { f: fr('ara'), lungeF: 'ara_a', death: 'ara_d', single: false, scale: 0.85 }, base),
+        buho14: Object.assign({}, LM_KINDS.buho14, { f: fr('buho'), death: 'buho_d', scale: 0.85 }, base),
+        tetera14: Object.assign({}, LM_KINDS.tetera14, { f: fr('tet'), spit: ['tet_a', 'tet_a'], death: 'tet_d', scale: 0.85, spitColor: 0xf0e8d8 }, base),
+        guardia14: Object.assign({}, LM_KINDS.guardia14, { f: fr('grd'), atk: 'grd_a', death: 'grd_d', scale: 1.15 }, base)
+    });
+    LM_BOSS_LOOK.relojero = { name: 'EL GRAN AUTÓMATA', best: 'El Gran Autómata', scale: 1.25, alias: { cie1: 'rel_i', cie2: 'rel_w0', cie3: 'rel_w1', cieA: 'rel_a', cieB: 'rel_b' }, death: 'rel_d' };
+    const _lsf = lmSetFrame; lmSetFrame = function (scene, e, f) { if (e && (e.lmTex === 'nx-c14' || (e.K && e.K.tex === 'nx-c14'))) { if (!nxC14Atlas(scene)) return; e.lmTex = 'nx-c14'; } return _lsf.apply(this, arguments); };
+    const _mlm = makeLostMon; makeLostMon = function (scene, x, y, kind) { const K = LM_KINDS[kind]; if (K && K.tex === 'nx-c14') nxC14Atlas(scene); const e = _mlm.apply(this, arguments); if (e && K && K.tex) e.lmTex = K.tex; return e; };
+    const _mrg = makeRootGuardian; makeRootGuardian = function (scene, x, y, hp, arena, look, atlas) { if (atlas === 'nx-c14') nxC14Atlas(scene); return _mrg.apply(this, arguments); };
+}
+
 // ---------- el mapa ----------
 const NX_CLOCKS14 = [[175, 610, 'el Barrio del Vapor'], [1915, 560, 'la Fábrica'], [190, 95, 'el Puerto de Dirigibles']];
 const NX_GEARS14 = [[300, 480], [760, 450], [1290, 860], [1750, 880], [560, 1060], [1530, 1060], [1960, 800], [130, 760]];
@@ -7016,7 +7040,7 @@ function contentRelojes(scene, m, H, level) {
     // ---- jefe ----
     {
         const [bx, by] = P(1024, 160), arena = { x0: X(765), y0: Y(45), x1: X(1275), y1: Y(255) };
-        const b = makeRootGuardian(scene, bx, by, hp * 20 + 100, arena, 'relojero'); b.setTint(0xffb070); b.baseTint = 0xffb070;
+        const b = makeRootGuardian(scene, bx, by, hp * 20 + 100, arena, 'relojero', 'nx-c14');
         b.R.color = 0xffb070; b.R.title = LM_BOSS_LOOK.relojero.name;
         b.customDeath = s => { NX_L.bossDead = true; typeof noteBoss === 'function' && noteBoss('relojero'); grantSkillPoint(s, 'El Gran Autómata'); questProgress(s, '¡El Gran Autómata se detiene! El Relojero queda libre y el portal se abre.'); if (bossBar) bossBar.boss = null; EXG.portal && EXG.portal.setSealed(false); return false; };
         NX_L.boss14 = b; NX_L.arena = arena;
@@ -7190,7 +7214,7 @@ function contentRelojMirror(scene, m, H, level) {
     H.chest(680, 740).loot = ['mat_crystal']; H.coin(450, 700); H.coin(600, 600); H.hidden(320, 760);
     {
         const T = R('trono'), arena = { x0: T.x0, y0: T.y0, x1: T.x1, y1: T.y1 };
-        const b = makeRootGuardian(scene, (T.x0 + T.x1) / 2, (T.y0 + T.y1) / 2 - 60, H.hp * 14 + 50, arena, 'relojero', 'lost-mon-bxr');
+        const b = makeRootGuardian(scene, (T.x0 + T.x1) / 2, (T.y0 + T.y1) / 2 - 60, H.hp * 14 + 50, arena, 'relojero', 'nx-c14');
         b.setTint(0xffc890); b.baseTint = 0xffc890; b.R.mirror = true; b.R.color = 0xffb070; b.R.title = 'REFLEJO DEL GRAN AUTÓMATA'; b.bestiaryName = 'Reflejo del Gran Autómata';
         b.customDeath = s => {
             mirrorBossDead = true; if (bossBar) bossBar.boss = null; grantSkillPoint(s, 'Reflejo del Gran Autómata');
@@ -13923,7 +13947,7 @@ try { const st = document.createElement('style'); st.textContent = 'body:has(#nx
     }
     const DESIGNS = {
         ryuko: { p: paintRyuko, w: 72, h: 84, scale: 1.25 },
-        relojero: { p: paintAuto, w: 72, h: 84, scale: 1.3 },
+        // relojero: dibujo nuevo en la hoja de la Ciudad de Relojes (NX_C14)
         // prey: dibujo nuevo en el atlas del Circo (NX_C19)
         // nexavacio: dibujo nuevo en la hoja del Corazón del Vacío (NX_C12)
     };
